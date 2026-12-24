@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { portfolioDescription, researchProjects } from '../data/profile';
+import { portfolioDescription } from '../data/profile';
 interface Props { title?: string; description?: string; noindex?: boolean; }
 const {
   title = 'Ashmit Mukherjee · NYU Abu Dhabi',
@@ -9,8 +9,7 @@ const {
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname;
-const isResearch = researchProjects.some(id => path === `/work/${id}/`);
-const projectsCurrent = path === '/work/' ? 'page' : path.startsWith('/work/') && !isResearch ? 'location' : undefined;
+const index = path === '/work/';
 ---
 <!doctype html>
 <html lang="en">
@@ -46,20 +45,22 @@ const projectsCurrent = path === '/work/' ? 'page' : path.startsWith('/work/') &
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="/" aria-label="Ashmit Mukherjee, home" aria-current={path === '/' ? 'page' : undefined}><span>Ashmit Mukherjee</span></a>
-        <nav aria-label="Main navigation">
-          <a href="/#research" aria-current={isResearch ? 'location' : undefined}>Research</a>
-          <a href="/work/" aria-current={projectsCurrent}>Projects</a>
-          <a href="#contact">Contact</a>
+    <main id="main">
+      {path !== '/' && (
+        <nav aria-label="Portfolio" class="crumbs">
+          <a class="brand" href="/">Ashmit Mukherjee</a>
+          <a href={index ? '/#projects' : '/work/'}>{index ? 'Selected work' : 'All projects'} <span aria-hidden="true" class="arrow">→</span></a>
         </nav>
-      </div>
-    </header>
-    <main id="main"><slot /></main>
-    <footer class="site-footer container" id="contact">
-      <div class="contact-heading"><h2>Get in touch</h2><Fragment set:html={'<!--email_off--><a class="contact-email" href="mailto:asm8879@nyu.edu">asm8879@nyu.edu</a><!--/email_off-->'} /><button class="copy-email" type="button" hidden>Copy email</button></div>
-      <div class="footer-bottom"><span>© {new Date().getFullYear()} Ashmit Mukherjee</span><a href="https://github.com/Ansester">GitHub</a></div>
+      )}
+      <slot />
+    </main>
+    <footer id="contact">
+      <a class="jump" href="/">Ashmit Mukherjee</a>
+      <nav aria-label="Contact links">
+        <Fragment set:html={'<!--email_off--><a href="mailto:asm8879@nyu.edu">asm8879@nyu.edu</a><!--/email_off-->'} />
+        <button class="copy-email" type="button" hidden>Copy email</button>
+        <a href="https://github.com/Ansester">GitHub</a>
+      </nav>
       <p class="copy-status" role="status" aria-live="polite"></p>
     </footer>
     <script>

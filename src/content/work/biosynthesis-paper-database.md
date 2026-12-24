@@ -1,17 +1,21 @@
 ---
-title: "Biosynthesis paper database"
-summary: "I collected 139,011 OpenAlex records for a biosynthesis database and checked what the topic searches brought in."
-category: "Scientific information retrieval"
-role: "Research assistant"
-organization: "eBRAIN Lab, NYU Abu Dhabi"
-period: "Fall 2026"
-status: "Biosynthesis collection"
-order: 4
-tags: []
-visual: biosynthesis
-links: []
+title: "Scientific literature and model evaluation"
+summary: "Built a searchable literature database and tested how retrieval and answer order affect model predictions."
+credit: "Research Assistant · eBRAIN Lab, NYU Abu Dhabi · Fall 2026"
+lead: "Built a searchable database of scientific papers and an evaluation pipeline to study how language models use prior research to predict the findings of a new study."
+homeRole: "Research Assistant · eBRAIN Lab"
+homeSummary: "Built a searchable database that links summaries to passages in scientific papers. Designed benchmarks to test whether access to earlier studies helps language models predict new findings."
 ---
 
-How well can an AI system find a paper that describes the method it needs? At the eBRAIN Lab, [Minghao Shao](https://scholar.google.com/citations?user=USe518cAAAAJ) leads a project on that question with Professor [Muhammad Shafique](https://scholar.google.com/citations?user=xSR276UAAAAJ) as faculty lead. I wrote a Python pipeline to collect 139,011 OpenAlex records on protein and RNA synthesis, enzymes and biocatalysis, and lipid and primary metabolite synthesis. It preserves each full record in Parquet alongside fields we can filter by, including publication year, language and topic.
+## From papers to searchable evidence
 
-About a third of the records lacked an abstract, so a search of the metadata alone could miss a paper describing the right method. In the lipid collection, 43% of records came from a topic that groups sphingolipid metabolism with signaling. It pulled in papers about how cells use lipids to send signals as well as papers about how cells make them.
+Developed a Python pipeline to collect, deduplicate and classify papers across three areas of biosynthesis. Used Qwen with vLLM on NYU Abu Dhabi’s computing cluster to generate structured summaries from abstracts and link each summary to the passages supporting it.
+
+## Model evaluation
+
+Designed benchmark questions that ask models to distinguish a study’s findings from plausible alternatives. Varied answer order to control for position bias and scored each outcome separately when a study reported several findings.
+
+On the development set, combining predictions across answer orders and individual outcomes improved accuracy over a single prediction. Retrieving earlier papers or their summaries made little further difference.
+
+Project lead · [Minghao Shao](https://scholar.google.com/citations?user=USe518cAAAAJ)\
+Faculty lead · Professor [Muhammad Shafique](https://scholar.google.com/citations?user=xSR276UAAAAJ), director of the eBRAIN Lab.

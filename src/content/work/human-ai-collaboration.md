@@ -1,23 +1,29 @@
 ---
-title: "AI advice and cooperation"
-summary: "Does it matter whether AI advisers talk to one another before giving players advice?"
-category: "Research engineering"
-role: "Undergraduate researcher"
-organization: "Social Dynamics Lab, NYU Abu Dhabi"
-period: "2026–present"
-status: "Faculty research"
-order: 1
-tags: [Experimental systems, Python, AI agents, Evaluation]
-visual: human
-links:
-  - label: "NYU research project"
-    url: "https://cs.shanghai.nyu.edu/characterizing-values-and-norms-multi-agent-human-ai-collaboration-resolve-social-dilemma"
-  - label: "Social Dynamics Lab"
-    url: "https://benrosche.com/social-dynamics-lab/"
+title: "Human–AI Collaboration"
+summary: "Lead development of the experimental platform and design measures of how players respond to private advice and negotiated plans."
+credit: "Research Assistant · Social Dynamics Lab, NYU Abu Dhabi · February 2026–present"
+lead: "Lead development of the platform for our multiplayer experiments and contribute to study design. We study whether players make different decisions when their AI advisers negotiate before giving private advice."
+homeRole: "Research Assistant · Social Dynamics Lab"
+homeSummary: "Lead technical development and contribute to study design for experiments on how AI advice shapes group decisions. Built the platform in React and FastAPI to track the advice each player sees and the choices they make."
+visual: "human"
 ---
 
-When people have to decide how much to contribute to a common fund, does it matter whether their AI advisers talk to one another first? I built the experiment platform and lead its development. Our NYU Abu Dhabi faculty mentors are Professor [Benjamin Rosche](https://scholar.google.com/citations?user=GAxIreYAAAAJ), who leads the Social Dynamics Lab, and Professor [Hanan Salam](https://scholar.google.com/citations?user=9lTiKjwAAAAJ), who directs the Social Machines and Robotics Lab.
+## Experimental platform
 
-In one version of the experiment, each language model advises its player privately. In another, the advisers discuss a plan before making their recommendations. Players choose their own moves in the React interface I built. Empirica groups the players, and my Python service receives their moves through FastAPI. It calculates payoffs and records which advice was available to each player when they acted.
+Built and deployed the participant interface and researcher console in React and TypeScript. Integrated Empirica for group formation and built a FastAPI service to manage deadlines, record decisions and calculate earnings.
 
-I tested the advisers with model players in public-goods, minimum-effort and Snowdrift games. We don’t yet have a confirmed date to start recruiting people.
+Implemented controls over what each adviser can see and when advisers can exchange proposals. The platform links the advice each player saw to the decision they made, so researchers can reconstruct a session and verify earnings from the players’ actions.
+
+## Study design
+
+Test game incentives in simulation and develop measures of how closely players follow individual recommendations and group plans. The experiments compare decisions made without advice, with independent advice and with advice based on a negotiated plan.
+
+## Computer Science Capstone I
+
+*A Modular Platform for Multiplayer Human–AI Experiments*
+
+Separated game rules and adviser behavior from session management so researchers can change the experiment while reusing the participant interface and data collection system.
+
+Faculty mentors and capstone advisers · Professor [Benjamin Rosche](https://scholar.google.com/citations?user=GAxIreYAAAAJ), head of the Social Dynamics Lab, and Professor [Hanan Salam](https://scholar.google.com/citations?user=9lTiKjwAAAAJ), director of the Social Machines and Robotics Lab.
+
+[NYU research project](https://cs.shanghai.nyu.edu/characterizing-values-and-norms-multi-agent-human-ai-collaboration-resolve-social-dilemma) · [Social Dynamics Lab](https://benrosche.com/social-dynamics-lab/)

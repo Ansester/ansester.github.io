@@ -57,32 +57,44 @@ for (const [path,doc] of documents) {
     assert(existsSync(resolveURL(new URL(target,url))),`${name}: redirect destination missing`);
     assert(doc.querySelector(`a[href="${target}"]`),`${name}: redirect fallback missing`);
   }
-  const content = doc.body.textContent;
+  const content = [doc.body.textContent, doc.querySelector('meta[name="description"]')?.getAttribute('content')].join(' ').replace(/\s+/g, ' ');
   assert(!/3,000\+|87%|0\.85|15\+ models|78%|23% increase|85% precision|AutoML|submitted to EMNLP/i.test(content),`${name}: superseded claim returned`);
+  assert.doesNotMatch(content, /2,?880 (?:adviser )?responses|two-sentence limit|feasibility pilot on two|139,?011|\b[0367] of 7\b|89\.[07]%|0\.45,? compared/i, `${name}: retired test or dataset snapshot returned`);
+  assert(!doc.querySelector('a[href*="payoff-integrity-check"], img[src*="biosynthesis-openalex-records"], img[src*="capstone-direct-forecast-rmse"]'), `${name}: obsolete diagnostic or chart returned`);
 }
 const home = documents.get(join(root,'index.html'));
-for(const id of ['main','projects','research','experience','background','about','contact']) assert(home.getElementById(id),`Legacy anchor missing: ${id}`);
+assert(home, 'Homepage missing');
+const textOf = (element) => element.textContent.replace(/\s+/g, ' ').trim();
+assert.equal(textOf(home.querySelector('h1')), 'I build AI systems, from multi-agent workflows to the pipelines and platforms research runs on.', 'Homepage headline changed');
+for(const id of ['main','projects','research','experience','background','about','contact','manuscript']) assert(home.getElementById(id),`Legacy anchor missing: ${id}`);
 for(const route of ['human-ai-collaboration','synthetic-pilot-lab','protein-language-models','biosynthesis-paper-database','csaw-llm-ctf','fieldlens','camp','hinglish-ner','zeek','salary-regression','roomwise']) assert(documents.has(join(root,'work',route,'index.html')),`Case study missing: ${route}`);
 const research = documents.get(join(root,'research','index.html'));
 assert(research, 'Legacy research route missing');
 assert.equal(research.querySelector('meta[http-equiv="refresh"]')?.getAttribute('content'), '0; url=/#research', 'Research overview should resolve to the homepage');
-assert(home.getElementById('manuscript'), 'Homepage manuscript anchor missing');
-for (const name of ['index.html','work/protein-language-models/index.html']) {
-  const text = documents.get(join(root,name)).body.textContent;
-  assert.match(text,/co-first author|share first authorship/i, `${name}: manuscript contribution missing`);
-  assert.match(text,/manuscript/i, `${name}: manuscript status missing`);
-  if (name.startsWith('work/')) assert.match(text, /revis(ed|ing).*submission|resubmission/i, 'Manuscript revision status missing');
+const forecastNote = '/research/group-earnings-forecast-note.pdf';
+for (const href of ['/work/fieldlens/', '/work/zeek/', '/work/synthetic-pilot-lab/', forecastNote]) {
+  assert(home.querySelector(`main a[href="${href}"]`), `Homepage needs a direct link to ${href}`);
 }
-const capstone = documents.get(join(root,'work/synthetic-pilot-lab/index.html')).body.textContent;
-assert.match(capstone,/20 public-goods experiments/, 'Forecast evaluation scope missing');
-assert.match(capstone,/seven designs played without chat, and ran a feasibility pilot on two of them/, 'Simulation pilot scope missing');
-assert.match(documents.get(join(root,'work/human-ai-collaboration/index.html')).body.textContent,/model players/,'Human–AI pilot population missing');
-assert(!home.querySelector('a[href*="payoff-integrity-check"]'), 'Internal test report returned to the homepage');
-const scores = documents.get(join(root, 'work/synthetic-pilot-lab/index.html')).querySelectorAll('tbody tr');
-assert.equal(scores.length, 9, 'Forecast table must include both regression scores and the no-change baseline');
-assert([...scores].some(row => row.textContent.includes('Predict no change') && row.textContent.includes('7.14')));
-const protein = documents.get(join(root, 'work/protein-language-models/index.html'));
-assert.doesNotMatch(protein.body.textContent, /86\.08|83\.64/, 'Unverified protein ranking must stay off the public page');
+const project = (slug) => documents.get(join(root, 'work', slug, 'index.html')).querySelector('main');
+const forecast = project('synthetic-pilot-lab');
+assert(forecast.querySelector(`a[href="${forecastNote}"]`), 'Forecast study must link to the research note');
+assert.match(textOf(forecast), /RMSE|root mean squared? error/i, 'Forecast scoring method missing');
+assert.match(textOf(forecast), /elastic[- ]net/i, 'Statistical baseline missing');
+assert.match(textOf(forecast), /human forecast|expert|crowd/i, 'Human forecast comparison missing');
+
+const humanAI = textOf(project('human-ai-collaboration'));
+assert.match(humanAI, /lead\w* .{0,50}(?:implementation|development|engineering|platform)/i, 'Human–AI technical leadership missing');
+assert.match(humanAI, /(?:study|experiment\w*) design|design\w* (?:of )?(?:the )?(?:study|experiment)/i, 'Human–AI study design role missing');
+const literature = textOf(project('biosynthesis-paper-database'));
+assert.match(literature, /with and without|(?:effect|impact) of retrieval|retriev\w* .{0,60}(?:effect|impact|improv|gain|help|difference)/i, 'Literature retrieval comparison missing');
+assert.match(literature, /(?:answer|option|choice) order|order of (?:the )?(?:answers|options|choices)/i, 'Evaluation method missing');
+
+const protein = textOf(project('protein-language-models'));
+assert.match(protein, /all (?:nine |9 )?(?:co-?)?authors .{0,40}(?:first authorship|co-first authors)/i, 'Shared first authorship for the full Bio-LoRA team missing');
+assert.match(protein, /standard LoRA/i, 'Standard LoRA comparison missing');
+assert.match(protein, /full fine[- ]tuning/i, 'Fine-tuning comparison missing');
+assert.match(protein, /random seeds?|matched seeds?/i, 'Controlled training comparison missing');
+assert.doesNotMatch(protein, /86\.08|83\.64/, 'Unverified protein ranking must stay off the public page');
 for (const extension of ['svg', 'csv']) {
   assert(!existsSync(join(root, `research/protein-comparison.${extension}`)), 'Withdrawn comparison must not be public');
 }

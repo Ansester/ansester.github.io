@@ -13,10 +13,10 @@ npm run dev
 
 ## Content
 
-- `src/pages/index.astro`: homepage and manuscript entry.
-- `src/content/work/`: project descriptions, credits, and current status.
-- `src/layouts/Layout.astro` and `src/styles/global.css`: shared layout and appearance.
-- `src/data/`: supporting data. The protein follow-up summaries and their qualified CSV are retained here for reference. They are excluded from the built site.
+- `src/pages/index.astro` presents selected work and experience.
+- `src/pages/work/index.astro` lists projects by area. Each entry in `src/content/work/` supplies a project page rendered by `src/pages/work/[id].astro`.
+- `src/layouts/Layout.astro` and `src/styles/global.css` define the shared layout and appearance.
+- `public/research/` contains the group earnings forecast note and FieldLens evaluation data. Files in this directory ship with the site.
 
 The site distinguishes ongoing research, unpublished work, and coursework. Project descriptions identify my contribution and the scope of the available evidence. Application documents and internal working notes are maintained separately.
 
@@ -28,7 +28,7 @@ npm run check
 npm run preview
 ```
 
-The build runs Astro and TypeScript checks. The site checks cover local routes, anchors, images, metadata, redirects, forecast scores, and theme/clipboard behavior. Browser review is still needed for layout and usability.
+The build runs Astro and TypeScript checks and generates `dist/`. Run `npm run check` after building to verify local links and assets, legacy anchors and redirects, metadata, project credits, evaluation methods and the separation of application documents. It also checks the light theme and email copy button. Use the local preview to review layout and usability.
 
 Pull requests to `master` run the build and checks. Pushes to `master` deploy `dist/` through `.github/workflows/pages.yml`. The custom domain is set in `public/CNAME`.
 

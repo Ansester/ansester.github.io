@@ -1,11 +1,21 @@
 ---
-interface Props { title: string; href: string; id?: string; }
-const { title, href, id } = Astro.props;
+import type { CollectionEntry } from 'astro:content';
+import AdviserDiagram from './AdviserDiagram.astro';
+import ProjectVisual from './ProjectVisual.astro';
+
+interface Props { post: CollectionEntry<'work'> }
+const { post } = Astro.props;
+const { id, data } = post;
+const { homeTitle, homeRole, homeSummary, visual, note } = data;
+const anchor = id === 'zeek' ? 'experience' : id === 'protein-language-models' ? 'manuscript' : id;
+if (!homeRole || !homeSummary) throw new Error('Missing homepage copy for ' + id);
 ---
-<article class="home-project" id={id}>
+<article class:list={['project', { short: visual !== 'human' && visual !== 'fieldlens' }]} id={anchor}>
   <div>
-    <h3><a href={href}>{title}</a></h3>
-    <slot />
+    <h3><a href={`/work/${id}/`}>{homeTitle ?? data.title}<span aria-hidden="true" class="arrow">→</span></a></h3>
+    <div class="role">{homeRole}</div>
+    <p>{homeSummary}{note && <> <a class="note" href={note}>Research note (PDF)</a></>}</p>
   </div>
-  <div class="project-notes"><slot name="notes" /></div>
+  {visual === 'human' && <AdviserDiagram />}
+  {visual === 'fieldlens' && <ProjectVisual kind={visual} preview />}
 </article>

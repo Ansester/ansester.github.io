@@ -1,0 +1,41 @@
+<figure class="diagram"><svg viewBox="0 0 320 115" role="img" aria-label="Three advisers exchange proposals before sending private recommendations to their respective players." fill="none">
+<defs>
+<g id="adviser" stroke="#116750" stroke-width="1.35"><path d="M-14-8L0-16 14-8V8L0 16-14 8Z" fill="#e3eee5"/><path d="M-5-3 0 4 5-3"/><circle cx="-5" cy="-3" r="2.1" fill="#12644b"/><circle cx="5" cy="-3" r="2.1" fill="#12644b"/><circle cy="4" r="2.1" fill="#12644b"/></g>
+<g id="player" stroke="#254339" stroke-width="1.4"><circle r="15" fill="#fcfbf7"/><circle cy="-3.8" r="4"/><path d="M-8 8Q-7 2 0 2Q7 2 8 8"/></g>
+<path id="advice" stroke="#254339" stroke-width="1.2" d="M0 44V69M-4 65L0 70 4 65"/>
+<path id="bridge" stroke="#157058" stroke-width="1.1" d="M0 22H48M0 28H48M5 18 0 22 5 26M43 24 48 28 43 32"/>
+</defs>
+<text x="5" y="30">AI advisers</text><text x="5" y="95">Players</text>
+<g class="exchanges"><use href="#bridge" x="134"/><use href="#bridge" x="224"/></g>
+  {[113, 203, 293].map(x => (
+    <g>
+      <use href="#adviser" x={x} y="25" />
+      <use href="#advice" x={x} />
+      <use href="#player" x={x} y="90" />
+    </g>
+  ))}
+  </svg>
+  <figcaption class="switch" role="group" aria-label="Adviser communication">
+    <button type="button" aria-pressed="false" data-mode="private">Private advice</button>
+    <button type="button" aria-pressed="true" data-mode="talk">Adviser discussion</button>
+  </figcaption>
+</figure>
+
+<script>
+  const diagram = document.querySelector('.diagram');
+  const svg = diagram?.querySelector('svg');
+  const discussion = svg?.getAttribute('aria-label');
+  if (diagram && svg && discussion) {
+    const buttons = diagram.querySelectorAll('button');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const solo = button.dataset.mode === 'private';
+        diagram.classList.toggle('alone', solo);
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        svg.setAttribute('aria-label', solo
+          ? 'Advisers make independent recommendations to their respective players.'
+          : discussion);
+      });
+    }
+  }
+</script>

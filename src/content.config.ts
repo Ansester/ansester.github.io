@@ -5,11 +5,16 @@ import { glob } from 'astro/loaders';
 const work = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
   schema: z.object({
-    title: z.string(), summary: z.string(), category: z.string(),
-    role: z.string(), organization: z.string(), period: z.string().optional(), status: z.string(),
-    order: z.number(), tags: z.array(z.string()),
-    visual: z.enum(['human', 'protein', 'camp', 'ner', 'capstone', 'fieldlens', 'zeek', 'salary', 'roomwise', 'biosynthesis', 'csaw']),
-    links: z.array(z.object({ label: z.string(), url: z.union([z.url(), z.string().regex(/^\/(?!\/)/)]) })).default([]),
+    title: z.string(),
+    summary: z.string(),
+    credit: z.string(),
+    lead: z.string(),
+    visual: z.enum(['human', 'fieldlens', 'roomwise']).optional(),
+    coDeveloper: z.object({ name: z.string(), url: z.url(), year: z.string() }).optional(),
+    homeTitle: z.string().optional(),
+    homeRole: z.string().optional(),
+    homeSummary: z.string().optional(),
+    note: z.string().regex(/^\/research\/.+\.pdf$/).optional(),
   }),
 });
 export const collections = { work };

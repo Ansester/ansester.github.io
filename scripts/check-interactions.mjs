@@ -6,7 +6,7 @@ import ts from 'typescript';
 const source = readFileSync('src/layouts/Layout.astro','utf8');
 const styles = readFileSync('src/styles/global.css','utf8');
 assert.match(source, /<meta name="color-scheme" content="light"\s*\/>/);
-assert.match(styles, /:root\s*\{\s*color-scheme:light;/);
+assert.match(styles, /:root\s*\{\s*color-scheme:\s*light;/);
 assert.doesNotMatch(source + styles, /theme-toggle|data-theme|prefers-color-scheme|light-dark\(|localStorage|matchMedia/);
 const script = source.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 const js = ts.transpileModule(script,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;

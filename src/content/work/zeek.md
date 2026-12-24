@@ -1,15 +1,11 @@
 ---
-title: "Machine learning internship at Zeek"
-summary: "Customer segmentation for a marketing automation project."
-category: "Industry"
-role: "Machine learning engineer intern"
-organization: "Zeek"
-period: "June–August 2025"
-status: "Internship"
-order: 10
-tags: [XGBoost, SHAP, Model evaluation]
-visual: zeek
-links: []
+title: "Machine Learning Engineer Intern"
+summary: "Built a customer segmentation pipeline for marketing automation and used SHAP to explain individual predictions."
+credit: "Zeek · Abu Dhabi · June–August 2025"
+lead: "Built a customer segmentation pipeline for Zeek’s marketing automation project using simulated customer and transaction records."
+homeTitle: "Machine Learning Engineer Intern at Zeek"
+homeRole: "Abu Dhabi · June–August 2025"
+homeSummary: "Built a customer segmentation pipeline for marketing automation. Used SHAP to identify which features drove individual predictions."
 ---
 
-At Zeek, I built workflows for grouping customers using generated customer and transaction records. I compared how different preprocessing and model choices affected predictions, then used SHAP to see which features contributed to individual predictions.
+Evaluated how changes in preprocessing and model choice affected predictions. Used SHAP to identify which features contributed most to each prediction.

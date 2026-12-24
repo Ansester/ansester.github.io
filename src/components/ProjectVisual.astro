@@ -9,34 +9,58 @@ const screenshots = {
     source: humanGame,
     width: 1300,
     alt: 'Two players’ previous contributions and earnings appear above six buttons for choosing the next contribution.',
-    caption: 'The participant screen in a test game. Players see how the previous round paid out before choosing their next contribution.',
+    caption: 'Participant interface in a public-goods game',
   },
   fieldlens: {
     source: fieldlens,
     width: 1440,
     alt: 'FieldLens synthetic replay showing a question, model-selected answer, application warnings, and the exact supporting GPS record.',
-    caption: 'FieldLens links an answer about a fictional incident to the GPS record that supports it.',
+    caption: 'FieldLens incident review with simulated GPS records',
   },
   roomwise: {
     source: roomwise,
     width: 430,
     alt: 'RoomWise iPhone screen showing shopping page 2 of 3, a sample compact desk chair listing, and the same chair’s dimensions in the persistent room preview above.',
-    caption: 'RoomWise sizes the chair preview from the selected listing’s dimensions.',
+    caption: 'RoomWise shopping and room preview in the iPhone Simulator',
   },
 };
 
 interface Props {
   kind: keyof typeof screenshots;
+  preview?: boolean;
 }
 
-const { kind } = Astro.props;
+const { kind, preview = false } = Astro.props;
 const { source, width, alt, caption } = screenshots[kind];
 const full = await getImage({ src: source, width: source.width, format: 'webp' });
+const label = kind === 'roomwise' ? 'View preview' : 'View interface';
 ---
-<figure class:list={['case-visual', `${kind}-visual`]}>
-  <a class="figure-link" href={full.src}>
-    <Image src={source} alt={alt} width={width} format="webp" loading="lazy" />
-    <span class="full-size-link">View full size</span>
+<figure class:list={['interface', { room: kind === 'roomwise', participant: kind === 'human', thumbnail: preview }]}>
+  <a class:list={['screen', { preview }]} href={full.src} aria-label={label + ' — ' + caption}>
+    <Image src={source} alt={alt} width={preview ? 640 : width} format="webp" loading="lazy" />
+    <b>{label} <span aria-hidden="true">⤢</span></b>
   </a>
-  <figcaption>{caption}</figcaption>
+  <dialog aria-label={caption}>
+    <header>
+      <span>{caption}</span>
+      <form method="dialog"><button type="submit">Close ×</button></form>
+    </header>
+    <img src={full.src} alt={alt} width={source.width} height={source.height} loading="lazy" />
+  </dialog>
 </figure>
+
+<script>
+  for (const figure of document.querySelectorAll('.interface')) {
+    const link = figure.querySelector('a');
+    const dialog = figure.querySelector('dialog');
+    if (!link || !dialog?.showModal) continue;
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>
