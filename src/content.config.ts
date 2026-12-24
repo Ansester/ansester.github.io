@@ -14,7 +14,7 @@ const work = defineCollection({
     homeTitle: z.string().optional(),
     homeRole: z.string().optional(),
     homeSummary: z.string().optional(),
-    note: z.string().regex(/^\/research\/.+\.pdf$/).optional(),
+    note: z.string().regex(/^\/research\/.+\.pdf(?:\?v=[a-f0-9]+)?$/).optional(),
   }),
 });
 export const collections = { work };

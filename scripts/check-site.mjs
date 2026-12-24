@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { parseHTML } from 'linkedom';
@@ -71,7 +72,10 @@ for(const route of ['human-ai-collaboration','synthetic-pilot-lab','protein-lang
 const research = documents.get(join(root,'research','index.html'));
 assert(research, 'Legacy research route missing');
 assert.equal(research.querySelector('meta[http-equiv="refresh"]')?.getAttribute('content'), '0; url=/#research', 'Research overview should resolve to the homepage');
-const forecastNote = '/research/group-earnings-forecast-note.pdf';
+// The PDF stays at a stable path, but cached copies can outlive a deployment.
+const notePath = '/research/group-earnings-forecast-note.pdf';
+const version = createHash('sha256').update(readFileSync(join(root, notePath))).digest('hex').slice(0, 12);
+const forecastNote = notePath + '?v=' + version;
 for (const href of ['/work/fieldlens/', '/work/zeek/', '/work/synthetic-pilot-lab/', forecastNote]) {
   assert(home.querySelector(`main a[href="${href}"]`), `Homepage needs a direct link to ${href}`);
 }

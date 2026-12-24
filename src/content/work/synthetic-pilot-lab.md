@@ -5,7 +5,7 @@ credit: "Independent study · NYU Abu Dhabi · November 2026"
 lead: "Built a Python pipeline to evaluate how well language models predict changes in group earnings when players can penalize one another in public-goods games."
 homeRole: "Independent study"
 homeSummary: "Evaluated how well language models predict earnings in public-goods games. The study’s regression models produced lower forecast errors than the language models or human forecasters."
-note: "/research/group-earnings-forecast-note.pdf"
+note: "/research/group-earnings-forecast-note.pdf?v=6d2e8021234a"
 ---
 
 ## Scoring the forecasts
@@ -18,4 +18,4 @@ The original study’s elastic net regression had the lowest error overall. Clau
 
 Source study by [Mohammed Alsobay](https://scholar.google.com/citations?user=DxlsyhcAAAAJ), [David G. Rand](https://scholar.google.com/citations?user=C0ANojIAAAAJ), [Duncan J. Watts](https://scholar.google.com/citations?user=LhOAiXMAAAAJ) and [Abdullah Almaatouq](https://scholar.google.com/citations?user=nrEeeY4AAAAJ).
 
-[Research note and results](/research/group-earnings-forecast-note.pdf) · [Source study](https://arxiv.org/abs/2508.17151) · [Study data](https://doi.org/10.17605/OSF.IO/2D56W)
+[Research note and results](/research/group-earnings-forecast-note.pdf?v=6d2e8021234a) · [Source study](https://arxiv.org/abs/2508.17151) · [Study data](https://doi.org/10.17605/OSF.IO/2D56W)
