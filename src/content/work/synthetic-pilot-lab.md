@@ -1,26 +1,32 @@
 ---
 title: "Forecasting the effect of punishment on group earnings"
-summary: "Compared language models with human forecasters and statistical baselines on the same public-goods experiments."
+summary: "Designed a forecasting study comparing language models, human forecasters and statistical models on published public-goods experiments."
 credit: "Independent study · NYU Abu Dhabi · November 2026"
-lead: "Tested whether language models can predict how punishment affects group earnings. In a public-goods game, the threat of a penalty can encourage larger contributions, but imposing it costs the group money."
+lead: "Designed a retrospective study to test whether language models could predict the effect of punishment on group earnings more accurately than human experts. In public-goods games, penalties can encourage larger contributions, but imposing them costs the group money."
 homeRole: "Independent study"
-homeSummary: "Evaluated how well language models predict earnings in public-goods games. The study’s regression models produced lower forecast errors than the language models or human forecasters."
+homeSummary: "Designed and ran a forecasting study comparing four language models with human forecasters and statistical models. Reconstructed the human benchmarks from archived predictions and estimated uncertainty across game designs."
 note: "/research/group-earnings-forecast-note.pdf?v=6d2e8021234a"
 ---
 
+## Choosing a benchmark
+
+Estimated how much average earnings could vary if a different set of groups played each game. The published elastic net regression came close to the error expected from sampling alone, leaving little room to measure further gains.
+
+Used the published regression scores as benchmarks. The original study also archived individual human forecasts, which let me compare model and expert errors on each game design.
+
 ## Scoring the forecasts
 
-Used the same 20 game designs that Alsobay and colleagues gave human forecasters. Fixed the prompt and scoring rules before collecting predictions. Each of four language models saw the rules and average earnings without punishment, then predicted earnings with punishment.
+Adapted the task from Alsobay and colleagues and fixed the prompt, scoring rules and comparisons before collecting model forecasts. Each model saw the game rules and average earnings without punishment, then predicted earnings with punishment. Earnings were expressed as a percentage of what the group would earn if everyone contributed in full.
 
-Built a Python pipeline to average each model’s forecasts within each design and recalculate the two crowd scores from archived predictions. Each design counted equally. Earnings were measured as a percentage of what the group would earn if everyone always contributed in full.
+Built a Python pipeline to recalculate the expert and nonexpert scores from the archived predictions. Averaged model forecasts within each design before calculating root mean squared error (RMSE) across designs. Each design counted equally, including those with fewer GPT-5 forecasts.
 
 ## What the forecasts missed
 
-Haiku and the expert crowd both expected a small gain. Across the 20 designs, groups earned 2.2 percentage points less on average with punishment.
+The three Claude models and both human crowds improved on predicting no change by less than one point of RMSE. The published elastic net improved on it by 2.62 points.
 
-Haiku had the lowest error among the language models. A paired bootstrap across designs gave a 95% interval of −0.89 to +0.17 points for the difference in RMSE (Haiku minus experts). The interval includes zero, so neither had a clear advantage.
+Used a paired bootstrap to compare the language models with the experts on the same designs. Haiku had the lowest error among the language models. The 95% interval for the difference in RMSE (Haiku minus experts) ran from −0.89 to +0.17 points, leaving neither with a clear advantage.
 
-The comparison is retrospective. Human outcomes were public before Sonnet 5.5’s training cutoff, and GPT-5 contributed fewer forecasts per design.
+Across the 20 designs, groups earned 2.2 percentage points less on average with punishment. Sonnet 5.5 was the only model to predict a loss. Its training cutoff came after the human results became public, making prior exposure possible.
 
 Source study by [Mohammed Alsobay](https://scholar.google.com/citations?user=DxlsyhcAAAAJ), [David G. Rand](https://scholar.google.com/citations?user=C0ANojIAAAAJ), [Duncan J. Watts](https://scholar.google.com/citations?user=LhOAiXMAAAAJ) and [Abdullah Almaatouq](https://scholar.google.com/citations?user=nrEeeY4AAAAJ).
 

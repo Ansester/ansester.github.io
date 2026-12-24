@@ -1,22 +1,24 @@
 ---
 title: "Bio-LoRA for protein language models"
-summary: "Built a PyTorch pipeline to compare adaptation methods for ESM-2 under matched training and evaluation conditions."
+summary: "Shared first authorship on the Bio-LoRA manuscript and built the training and evaluation pipeline for the team’s signal peptide experiments."
 credit: "Co-first author · eBRAIN Lab, NYU Abu Dhabi · 2026"
-lead: "Built the PyTorch training and evaluation pipeline for our team’s Bio-LoRA study. The model had to identify whether a protein starts with a signal peptide and, if so, locate its end."
+lead: "Built the PyTorch training and evaluation pipeline for our team’s signal peptide experiments. Compared Bio-LoRA, standard LoRA and full fine-tuning across ESM-2 model sizes, evaluating prediction quality, training time and GPU memory use."
 homeTitle: "Bio-LoRA"
 homeRole: "Co-first author · eBRAIN Lab"
-homeSummary: "Built a PyTorch pipeline to compare Bio-LoRA, standard LoRA and full fine-tuning. Evaluated how the choice of adapter initialization affected two distinct prediction tasks."
+homeSummary: "Developed the PyTorch training and evaluation pipeline for our team’s work on adapting protein language models. Compared prediction quality and computational cost across model sizes and fine-tuning methods."
 ---
 
-## What the comparison isolates
+## Comparing adaptation methods
 
-Our team developed Bio-LoRA to give low-rank adapters a starting point informed by amino acid properties. Standard LoRA and Bio-LoRA use the same number of trainable parameters, so the comparison isolates initialization. Full fine-tuning provides a separate reference for what happens when the entire model can change.
+Our team developed Bio-LoRA to study whether information about amino acid properties improves how a protein language model adapts to a new task. Compared Bio-LoRA with standard LoRA because the two methods train a similar number of parameters. Used full fine-tuning to measure the cost of updating the entire model.
 
-## Two kinds of prediction error
+Automated experiments on NYU Abu Dhabi’s computing cluster using matched random seeds and a common rule for selecting model checkpoints. Packaged the training and evaluation software in Docker.
 
-A model can correctly identify a signal peptide and still put its boundary in the wrong place. Built separate evaluations for the presence of a signal peptide and the exact location of the boundary. That distinction matters when comparing models that agree on the first task.
+## Evaluating accuracy and training cost
 
-Automated training and evaluation across ESM-2 model sizes on NYU Abu Dhabi’s computing cluster. Used matched random seeds and a common rule for selecting checkpoints across methods. Packaged the software in Docker so the experiments can run in a consistent environment.
+Scored signal peptide detection and boundary prediction separately. A model can identify that a protein starts with a signal peptide and still miss the exact position where it ends. A single classification score would hide that error.
+
+Measured GPU memory and training time separately across model sizes. Both adapter methods used less memory than full fine-tuning. Whether that saving translated into faster training depended on how much work the GPU processed at once.
 
 ## Manuscript
 

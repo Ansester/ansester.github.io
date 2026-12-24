@@ -1,23 +1,23 @@
 ---
 title: "FieldLens"
-summary: "Built a local question-answering system that traces each statement about a vehicle incident to its source record."
+summary: "Designed and built an offline AI system for investigating vehicle incidents and tracing answers to source records."
 credit: "Independent project · 2026"
-lead: "Built a local system for reviewing vehicle incidents. A reviewer can ask about a braking event, inspect the answer and open the exact sensor record behind each statement."
+lead: "Designed and built FieldLens, an offline prototype for investigating vehicle incidents. Developed the retrieval pipeline and review interface, integrated a local language model and evaluated its answers against the original records."
 homeRole: "Independent project"
-homeSummary: "Built a local AI system for reviewing vehicle incidents. Qwen selects the evidence, and the application calculates values and links each statement to its source record."
+homeSummary: "Designed and built an offline AI system for investigating vehicle incidents. Integrated a local language model with sensor logs, camera records and operating procedures, then evaluated answers for accuracy, completeness and relevance."
 visual: "fieldlens"
 ---
 
-## Keeping each answer tied to its source
+## Local inference and evidence retrieval
 
-A GPS reading can be accurate and still be too old to establish where a vehicle was when it braked. FieldLens calculates the age of the reading at replay time and keeps the warning attached whenever that reading appears in an answer.
+Integrated Qwen3-4B through llama.cpp and tested the same application on an ARM64 Linux virtual machine and an NVIDIA A100 GPU. Built a Python pipeline that calculates values from incident records and assigns each fact an identifier.
 
-Built a Python pipeline that assigns identifiers to facts from vehicle logs, camera observations and procedure documents. Integrated Qwen3-4B through llama.cpp to select the relevant identifiers. The application checks the selection, supplies the wording and attaches citations. If the model returns an unknown identifier or becomes unavailable, the reviewer gets a rule-based summary.
+Limited the model to selecting relevant identifiers. The application checks the selection and supplies the wording, citations and warnings. An accurate GPS reading can be too old to establish where a vehicle was when it braked, so the warning stays attached whenever that location appears in an answer.
 
-## What the comparison showed
+## Evaluating accuracy, coverage and relevance
 
-Compared fixed summaries, free-form answers and model-selected facts on the same simulated incident. The model could isolate a reading for a narrow question, but its general overview missed relevant evidence that the fixed summary included. A reviewer can inspect the full record alongside the selection.
+Compared rule-based summaries, free-form model answers and model-selected facts using the same simulated incident. Evaluated whether each statement had support in the records, whether the answer covered the requested evidence and whether it included unrelated details.
 
-Verified that the same pipeline runs on an ARM64 CPU and an NVIDIA A100 GPU.
+Every statement in the model’s incident overview had a source, yet the overview omitted GPS, camera and procedure details that the rule-based summary included. Kept the full record available alongside each answer and retained the rule-based summary as a fallback.
 
 [Evaluation data](/research/fieldlens-answer-coverage.csv)

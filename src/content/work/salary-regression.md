@@ -1,14 +1,14 @@
 ---
 title: "Salary regression"
-summary: "Compared linear regression and XGBoost with a mean baseline on historical Glassdoor job postings."
+summary: "Prepared historical Glassdoor job listings for model evaluation and built a Streamlit dashboard to compare linear regression and XGBoost."
 credit: "Applied machine learning · Group coursework · NYU Abu Dhabi · 2025"
-lead: "Built a Streamlit dashboard to compare how closely linear regression and XGBoost could predict the midpoint of a job’s estimated salary range on Glassdoor."
+lead: "Built a Streamlit dashboard to evaluate salary predictions from historical Glassdoor postings. Compared linear regression and XGBoost against a baseline that assigns every job the average salary estimate in the training data."
 ---
 
-## Keeping duplicate listings out of the test set
+## Evaluating predictions on distinct job listings
 
-Removed duplicate postings and separated hourly rates from annual estimates. Grouped related listings by employer, job title and location before splitting the data. This kept copies of the same job from appearing in both training and evaluation.
+Removed duplicate listings and excluded hourly rates from the annual salary analysis. Grouped postings by employer, title and location before splitting the data so closely related listings stayed together. This prevented the models from seeing copies of a test posting during training.
 
-XGBoost reduced the average error by about $3,100 compared with predicting the training average for every job. Even the best model missed the estimated salary midpoint by about $23,800 on average. That limits how much a job seeker can infer about an individual offer.
+Measured the average absolute difference between each prediction and the midpoint of the posted salary range. XGBoost reduced that error by about $3,100 relative to the baseline. Its average error was still about $23,800, limiting the precision of an estimate for an individual job.
 
 [Source code](https://github.com/Ansester/salary-prediction-ml) · [Test results](https://github.com/Ansester/salary-prediction-ml/blob/HEAD/results/holdout.json) · [Teaching dataset](https://github.com/PlayingNumbers/ds_salary_proj)

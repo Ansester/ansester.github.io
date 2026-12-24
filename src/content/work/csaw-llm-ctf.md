@@ -1,20 +1,20 @@
 ---
 title: "CSAW LLM CTF Attack Competition"
-summary: "Designed the parallel agent workflow and independent verification process for SegfaultObservers, the first-place team in the MENA region."
+summary: "Designed and ran the multi-agent system for SegfaultObservers, the first-place team in the MENA region."
 credit: "First place, MENA region · SegfaultObservers · November 2026"
-lead: "Designed and ran the multi-agent workflow for SegfaultObservers at the CSAW LLM CTF finals. Our team placed first in the MENA region."
+lead: "Designed and ran the multi-agent workflow for SegfaultObservers at the CSAW finals. Organized parallel work across six challenge categories and built an independent review step into the team’s submission process."
 homeTitle: "CSAW LLM CTF"
 homeRole: "First place, MENA region · 2026"
-homeSummary: "Designed and ran our team’s multi-agent workflow. Split challenges across parallel agents and used a separate agent to check the reasoning behind proposed solutions."
+homeSummary: "Designed and ran our team’s multi-agent workflow at the CSAW finals. Distributed challenges across parallel agents, set up independent verification and documented how the team reached its solutions."
 ---
 
-## Dividing the work
+## Parallel problem solving
 
-Assigned a Claude Code agent to each category so the team could work on several challenges at once. When a challenge had competing explanations, separate agents pursued them independently. A verifier reviewed the evidence for each proposed answer.
+Assigned a Claude Code agent to each category and used separate agents to investigate competing explanations for difficult challenges. A verifier checked whether the proposed method could reproduce the answer from the supplied evidence.
 
-## Why the independent check mattered
+## Verifying proposed solutions
 
-On one audio challenge, a proposed solution appeared to recover part of the expected answer. The verifier found that the program could reproduce the familiar fragment without deriving it from the recording. We left the challenge unsolved.
+In an audio challenge, a program appeared to recover part of the expected answer. The verifier found that the program could produce the same fragment independently of the recording. We left the challenge unsolved.
 
 Documented which recoveries used supplied reference material and where an answer was visible in the prompt. The team submission also discloses a case in which a secondary model used web search.
 

@@ -1,15 +1,15 @@
 ---
 title: "Named-entity recognition in Hinglish"
-summary: "Compared mBERT and XLM-RoBERTa on named-entity recognition in text that mixes Hindi and English."
+summary: "Fine-tuned and evaluated multilingual language models for named-entity recognition in Hindi–English text."
 credit: "Natural Language Processing · NYU New York · Fall 2025"
-lead: "Fine-tuned mBERT and XLM-RoBERTa on COMI-LINGUA to identify names of people, places and organizations in sentences that mix Hindi and English."
+lead: "Fine-tuned mBERT and XLM-RoBERTa to identify people, places and organizations in sentences that mix Hindi and English. Built a shared training and evaluation pipeline for comparing both models on COMI-LINGUA."
 ---
 
-## Comparing predictions word by word
+## Comparing models with different tokenizers
 
-The two models can split the same name into different numbers of pieces. Built a shared pipeline that assigns the label to the first piece of each word and ignores the remaining pieces during training and scoring. That gives each original word the same weight in the comparison.
+Aligned each word’s label with its first token and excluded the remaining tokens from training and scoring. This gives each word the same weight even when the two models split a name into different numbers of tokens.
 
-In the example above, “New” and “Delhi” each receive a location label. A model that identifies only “Delhi” gets one of those two words right. We compared precision and recall for each label and examined which categories the models confused.
+Compared precision and recall for each label and examined which categories the models confused. Word-level scoring gives partial credit for a multiword name. A model that recognizes only “Delhi” in “New Delhi” gets one word right while missing the full location.
 
 Team · [Akshith Karthik](https://github.com/Ak1016-stack), [Harsh Agarwal](https://github.com/harshagarwalnyu), Lovnish Julka and [Ashmit Mukherjee](https://github.com/Ansester).
 

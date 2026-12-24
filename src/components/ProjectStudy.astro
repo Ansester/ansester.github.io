@@ -16,8 +16,8 @@ const categories = [
   ['Miscellaneous', 2, 3],
 ] as const;
 const methods = [
-  ['Standard LoRA', 'Low-rank adapters', 'Standard initialization'],
-  ['Bio-LoRA', 'Low-rank adapters', 'Amino acid properties'],
+  ['Standard LoRA', 'Low-rank adapters', 'Base model frozen'],
+  ['Bio-LoRA', 'Low-rank adapters', 'With amino acid properties'],
   ['Full fine-tuning', 'Entire model', 'Pretrained weights'],
 ];
 ---
@@ -69,7 +69,7 @@ const methods = [
         </div>
       )}
     </div>
-    <figcaption>Schematic of the three comparisons. Both adapter methods freeze the base model and train the same number of parameters. Block sizes are illustrative.</figcaption>
+    <figcaption>Both adapter methods keep the base model fixed and train a similar number of parameters. Block sizes are illustrative.</figcaption>
   </figure>
 )}
 {id === 'biosynthesis-paper-database' && (
