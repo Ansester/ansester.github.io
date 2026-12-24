@@ -1,10 +1,10 @@
 ---
 interface Props { id: string }
 const { id } = Astro.props;
-const purchases = [
-  { items: ['Cappuccino', 'Espresso', 'Croissant'], coffee: true },
-  { items: ['Tea', 'Sandwich'], coffee: false },
-  { items: ['Americano'], coffee: true },
+const profileFeatures = [
+  { title: 'Visits', inputs: ['Order history', 'Purchase dates'], feature: 'Visit frequency' },
+  { title: 'Baskets', inputs: ['Item counts', 'Order totals'], feature: 'Average size and value' },
+  { title: 'Products', inputs: ['Categories', 'Order history'], feature: 'Visit share by category' },
 ];
 // Finals submission manifest. The bars represent recoveries, not award points.
 const categories = [
@@ -23,18 +23,18 @@ const methods = [
 ---
 {id === 'zeek' && (
   <figure class="study-figure">
-    <div class="study-heading">Measuring product preference by visit</div>
+    <div class="study-heading">From transactions to model inputs</div>
     <div class="receipts">
-      {purchases.map((order,i) => (
+      {profileFeatures.map(({ title, inputs, feature }) => (
         <div class="receipt">
-          <div class="receipt-title">Order {i+1}</div>
-          <div class="items">{order.items.map(item=><span>{item}</span>)}</div>
-          <div class:list={['ticket-total',{included:order.coffee}]}>{order.coffee ? 'With coffee' : 'No coffee'}</div>
+          <div class="receipt-title">{title}</div>
+          <div class="items">{inputs.map(item=><span>{item}</span>)}</div>
+          <div class="ticket-total included">{feature}</div>
         </div>
       ))}
     </div>
-    <div class="share"><span class="fraction">2 of 3</span> purchases include coffee</div>
-    <figcaption>Illustrative purchases. Buying two coffees in a single order counts as one visit with coffee.</figcaption>
+    <div class="share"><span class="fraction">Customer profiles</span></div>
+    <figcaption>Each profile combines purchasing patterns across visits into a single set of features for segmentation.</figcaption>
   </figure>
 )}
 {id === 'csaw-llm-ctf' && (
@@ -87,7 +87,7 @@ const methods = [
         </div>
       )}
     </div>
-    <figcaption>Illustrative question. A model that always selects the first option changes its answer from A to C. Tracking the finding across positions reveals that inconsistency.</figcaption>
+    <figcaption>Reordering the same options helps distinguish a model’s preference for an answer position from its use of scientific evidence.</figcaption>
   </figure>
 )}
 <style>

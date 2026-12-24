@@ -2,7 +2,7 @@
 import ProjectVisual from './ProjectVisual.astro';
 ---
 <figure class="study-figure replay">
-  <div class="study-heading">Can this GPS fix establish the vehicle’s position?</div>
+  <div class="study-heading">How FieldLens checks sensor data</div>
   <fieldset>
     <legend class="sr-only">Compare records from the simulated incident</legend>
     <label><input type="radio" name="gps" value="recent" checked />Recent reading</label>
@@ -10,13 +10,13 @@ import ProjectVisual from './ProjectVisual.astro';
   </fieldset>
   <div class="recent">
     <ProjectVisual kind="fieldlens" />
-    <div class="answer"><strong>1 second old</strong> · Within the 30-second limit at replay time.</div>
+    <div class="answer"><strong>Current reading</strong> · The record supports the reported location.</div>
   </div>
   <div class="stale">
     <ProjectVisual kind="stale" />
-    <div class="answer"><strong>90 seconds old</strong> · FieldLens marks the position as historical.</div>
+    <div class="answer"><strong>Historical reading</strong> · The record cannot confirm the current location.</div>
   </div>
-  <figcaption>Two views of a simulated braking incident. The coordinates are identical. The timestamp determines whether the fix is recent enough to use.</figcaption>
+  <figcaption>FieldLens checks sensor timestamps and links each answer to its source. The interface shows simulated records.</figcaption>
 </figure>
 <style>
   fieldset {display:flex;flex-wrap:wrap;gap:3px 22px;border:0;padding:0;margin:10px 0 15px; min-width:0}

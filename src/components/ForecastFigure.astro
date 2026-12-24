@@ -20,7 +20,7 @@ const position = (error: number) =>
 <figure class="study-figure">
   <table style={`--baseline: ${position(baseline.error)}`}>
     <caption>
-      <span>Forecast error across 20 game designs</span>
+      <span>Forecast error across public-goods games</span>
       Root mean squared error in percentage points. Lower is better.
     </caption>
     <thead>
@@ -53,9 +53,8 @@ const position = (error: number) =>
     </tbody>
   </table>
   <figcaption>
-    The dashed line marks the error from predicting no change in earnings. Both regressions,
-    trained on earlier games in the original study, had lower error than all four language models
-    and both human crowds.
+    The dashed line marks the error from predicting no change in earnings. Regression scores
+    come from the original study. Human forecast errors were recalculated from archived predictions.
   </figcaption>
 </figure>
 

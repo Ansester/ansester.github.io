@@ -1,24 +1,22 @@
 ---
 title: "RoomWise"
-summary: "Co-developed a furniture shopping app that connects conversational search and cross-device browsing to a live iPhone room preview."
+summary: "Co-developed a shopping prototype that connects conversational furniture search, cross-device browsing and a live iPhone room preview."
 credit: "Co-developer"
-lead: "Co-developed RoomWise, a furniture shopping prototype for iPhone and desktop. Built the browsing and room preview interfaces and connected them to a conversational search that lets shoppers refine what they want as they compare products."
+lead: "Co-developed RoomWise, a furniture shopping prototype for iPhone and desktop. Shoppers describe what they want in conversation, browse retailer listings and see the selected product update in their room as they swipe."
 homeRole: "Co-developer"
 homeSummary: "Co-developed a furniture shopping prototype for iPhone and desktop. Integrated conversational search, built the live room preview and synchronized product browsing across devices."
 visual: "roomwise"
 coDeveloper: {"name": "Aadil Chasmawala", "url": "https://github.com/Aarz1401", "year": "2026"}
 ---
 
-## From a shopping request to a room preview
+## Conversational search
 
-Integrated a language model to interpret a shopper’s requirements across messages. The app keeps confirmed preferences as the shopper revises a search. Swiping through the results updates the chair in the room while preserving its position and orientation.
+Integrated a language model to interpret shopping requests and track preferences across messages. Connected the conversation to product search so shoppers can refine their requirements while comparing retailer listings.
 
-Used the assembled dimensions in each listing to scale the preview. Shared Kotlin code checks the chair’s footprint against the room boundaries and existing furniture. When measurements are missing, RoomWise keeps the placement and asks for dimensions before showing the chair.
+## Room previews and device synchronization
 
-## Browsing across devices
+Built the iPhone shopping and preview interfaces in SwiftUI. Shared Kotlin code uses product dimensions and room geometry to scale the preview and check how furniture fits within the available space.
 
-Connected the Kotlin desktop app and SwiftUI iPhone app over a local network. Either device can control the selection. The phone checks the order of updates so a delayed reply cannot replace a newer choice. Room measurements stay on the device.
-
-Tested the shopping flow and desktop connection in the iPhone Simulator using sample listings.
+Synchronized product selection across the Kotlin desktop app and the iPhone over a local network. Shoppers can browse on either device while the phone manages room measurements and furniture placement.
 
 [Source code](https://github.com/Ansester/RoomWise) · [Validation](https://github.com/Ansester/RoomWise/blob/HEAD/docs/VALIDATION.md)

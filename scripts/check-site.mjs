@@ -59,6 +59,7 @@ for (const [path,doc] of documents) {
     assert(doc.querySelector(`a[href="${target}"]`),`${name}: redirect fallback missing`);
   }
   const content = [doc.body.textContent, doc.querySelector('meta[name="description"]')?.getAttribute('content')].join(' ').replace(/\s+/g, ' ');
+  assert.doesNotMatch(content, /simulation pilot across three games|rejected submission could look|two coffees in a single order|in an audio challenge/i, `${name}: retired project anecdote returned`);
   assert(!/3,000\+|87%|0\.85|15\+ models|78%|23% increase|85% precision|AutoML|submitted to EMNLP/i.test(content),`${name}: superseded claim returned`);
   assert.doesNotMatch(content, /2,?880 (?:adviser )?responses|two-sentence limit|feasibility pilot on two|139,?011|\b[0367] of 7\b|89\.[07]%|0\.45,? compared/i, `${name}: retired test or dataset snapshot returned`);
   assert(!doc.querySelector('a[href*="payoff-integrity-check"], img[src*="biosynthesis-openalex-records"], img[src*="capstone-direct-forecast-rmse"]'), `${name}: obsolete diagnostic or chart returned`);

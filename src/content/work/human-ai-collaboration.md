@@ -1,30 +1,30 @@
 ---
 title: "Human–AI Collaboration"
-summary: "Lead platform development and contribute to study design for the Social Dynamics Lab’s research on AI advice and group decisions."
+summary: "Lead technical development and contribute to study design for the Social Dynamics Lab’s research on AI advice and group decision-making."
 credit: "Research Assistant · Social Dynamics Lab, NYU Abu Dhabi · February 2026–present"
-lead: "Lead development of the experimental platform and contribute to study design at the Social Dynamics Lab. Build the systems researchers use to run multiplayer experiments, simulate interactions between AI advisers and analyze group decisions."
+lead: "Lead development of the Social Dynamics Lab’s experimental platform and contribute to the design of multiplayer studies. Our team investigates how communication between AI advisers affects the way people coordinate and make decisions in groups."
 homeRole: "Research Assistant · Social Dynamics Lab"
-homeSummary: "Lead technical development and contribute to study design for experiments on how AI advice shapes group decisions. Build, deploy and maintain the software for multiplayer studies, agent simulations and data analysis."
+homeSummary: "Lead technical development and contribute to study design for experiments on how AI advice shapes group decisions. Build, deploy and maintain the platform for multiplayer studies, agent simulations and data analysis."
 visual: "human"
 ---
 
-## Measuring the effect of adviser negotiation
+## Study design and simulation
 
-Our team studies whether groups coordinate more effectively when their AI advisers negotiate before making private recommendations. We compare this arrangement with one where advisers work independently. Groups without advisers provide a baseline for how players coordinate on their own.
+Design and run agent simulations to study how communication, incentives and access to information affect group decisions.
 
-Designed a simulation pilot across three games to check how well groups can coordinate when advisers work independently. If groups already approach the best possible outcome, the game leaves little room to detect a benefit from negotiation.
+The study compares group decisions across three conditions. Players receive no advice, private advice from independent agents or recommendations from agents that negotiate with one another.
 
-## Experimental platform and data quality
+## Experimental platform
 
-Built the participant interface and researcher console in React and TypeScript. Integrated Empirica for multiplayer sessions and developed FastAPI services for game rules, decision timing and data collection. Built a separate analysis pipeline to check reported earnings by recalculating them from each player’s actions.
+Built the participant interface and researcher console in React and TypeScript. Integrated Empirica with Python and FastAPI to manage multiplayer sessions, deliver AI advice and collect experimental data in real time.
 
-Revised the research data export after finding that a rejected submission could look like a player choosing not to act. Recording rejected attempts and their reasons separately lets researchers distinguish a failed submission from a missed decision.
+Developed an independent analysis pipeline to reconstruct game outcomes, validate earnings and study how AI recommendations relate to individual and group behavior.
 
 ## Computer Science Capstone I
 
 *A Modular Platform for Multiplayer Human–AI Experiments*
 
-Separated game rules from session management so researchers could change what players know and how they earn money while keeping the rest of the experiment consistent. When we introduced a private cost for each player, only the earnings calculation and the information available to each adviser changed.
+Designed the platform’s modular architecture to separate game rules and adviser behavior from session management. Researchers can compare different games and communication protocols while keeping the participant interface and data collection consistent.
 
 Faculty mentors and capstone advisers · Professor [Benjamin Rosche](https://scholar.google.com/citations?user=GAxIreYAAAAJ), head of the Social Dynamics Lab, and Professor [Hanan Salam](https://scholar.google.com/citations?user=9lTiKjwAAAAJ), director of the Social Machines and Robotics Lab.
 

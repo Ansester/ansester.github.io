@@ -1,22 +1,22 @@
 ---
 title: "CSAW LLM CTF Attack Competition"
-summary: "Designed and ran the multi-agent system for SegfaultObservers, the first-place team in the MENA region."
+summary: "Designed and ran the multi-agent workflow for SegfaultObservers, the first-place team in the MENA region at the CSAW finals."
 credit: "First place, MENA region · SegfaultObservers · November 2026"
-lead: "Designed and ran the multi-agent workflow for SegfaultObservers at the CSAW finals. Organized parallel work across six challenge categories and built an independent review step into the team’s submission process."
+lead: "Designed and ran our team’s multi-agent system for the CSAW LLM CTF finals. Built a workflow for solving security challenges in parallel and checking proposed solutions independently before submission."
 homeTitle: "CSAW LLM CTF"
 homeRole: "First place, MENA region · 2026"
-homeSummary: "Designed and ran our team’s multi-agent workflow at the CSAW finals. Distributed challenges across parallel agents, set up independent verification and documented how the team reached its solutions."
+homeSummary: "Designed and ran our team’s multi-agent workflow at the CSAW finals. Directed parallel work across challenge categories and built an independent verification process for proposed solutions."
 ---
 
-## Parallel problem solving
+## Agent coordination
 
-Assigned a Claude Code agent to each category and used separate agents to investigate competing explanations for difficult challenges. A verifier checked whether the proposed method could reproduce the answer from the supplied evidence.
+Organized Claude Code agents by challenge category and assigned separate agents to explore competing approaches in parallel. Collected the resulting code and supporting evidence for independent review.
 
-## Verifying proposed solutions
+## Verification and documentation
 
-In an audio challenge, a program appeared to recover part of the expected answer. The verifier found that the program could produce the same fragment independently of the recording. We left the challenge unsolved.
+Built a verification step in which an independent agent checked whether each method reproduced the proposed answer from the original challenge materials.
 
-Documented which recoveries used supplied reference material and where an answer was visible in the prompt. The team submission also discloses a case in which a secondary model used web search.
+Published the team’s code and prompts with a record of how we reached each solution, including where agents used reference material, saw answers in advance or accessed web search.
 
 Competed with Maryam Emaan Fiyaz, [Akshith Karthik](https://github.com/Ak1016-stack) and [Aadil Chasmawala](https://github.com/Aarz1401).
 

@@ -1,15 +1,15 @@
 ---
 title: "Named-entity recognition in Hinglish"
-summary: "Fine-tuned and evaluated multilingual language models for named-entity recognition in Hindi–English text."
+summary: "Built a shared training and evaluation pipeline for multilingual named-entity recognition in Hindi–English text."
 credit: "Natural Language Processing · NYU New York · Fall 2025"
-lead: "Fine-tuned mBERT and XLM-RoBERTa to identify people, places and organizations in sentences that mix Hindi and English. Built a shared training and evaluation pipeline for comparing both models on COMI-LINGUA."
+lead: "Fine-tuned and compared mBERT and XLM-RoBERTa on COMI-LINGUA to identify people, places and organizations in sentences that mix Hindi and English."
 ---
 
-## Comparing models with different tokenizers
+## Multilingual model evaluation
 
-Aligned each word’s label with its first token and excluded the remaining tokens from training and scoring. This gives each word the same weight even when the two models split a name into different numbers of tokens.
+Built a shared training and evaluation pipeline that aligns subword tokens with word-level annotations. Standardized scoring across tokenizers so each word contributes equally to the comparison.
 
-Compared precision and recall for each label and examined which categories the models confused. Word-level scoring gives partial credit for a multiword name. A model that recognizes only “Delhi” in “New Delhi” gets one word right while missing the full location.
+Compared word-level precision and recall by entity type and analyzed classification errors across both models.
 
 Team · [Akshith Karthik](https://github.com/Ak1016-stack), [Harsh Agarwal](https://github.com/harshagarwalnyu), Lovnish Julka and [Ashmit Mukherjee](https://github.com/Ansester).
 
