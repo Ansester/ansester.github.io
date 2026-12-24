@@ -80,6 +80,14 @@ for (const href of ['/work/fieldlens/', '/work/zeek/', '/work/synthetic-pilot-la
   assert(home.querySelector(`main a[href="${href}"]`), `Homepage needs a direct link to ${href}`);
 }
 const project = (slug) => documents.get(join(root, 'work', slug, 'index.html')).querySelector('main');
+for (const [path, doc] of documents) {
+  const article = doc.querySelector('article.story');
+  if (!article) continue;
+  const figures = article.querySelectorAll('figure.study-figure');
+  assert.equal(figures.length, 1, relative(root, path) + ': expected one principal figure');
+  assert(figures[0].querySelector('figcaption')?.textContent.trim(), relative(root, path) + ': missing caption');
+  assert(doc.querySelector('.next-project[href]'), relative(root, path) + ': missing next project');
+}
 const forecast = project('synthetic-pilot-lab');
 assert(forecast.querySelector(`a[href="${forecastNote}"]`), 'Forecast study must link to the research note');
 assert.match(textOf(forecast), /RMSE|root mean squared? error/i, 'Forecast scoring method missing');

@@ -3,12 +3,26 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import ProjectVisual from '../../components/ProjectVisual.astro';
+import StudyDesign from '../../components/StudyDesign.astro';
+import FieldReplay from '../../components/FieldReplay.astro';
+import CourseFigure from '../../components/CourseFigure.astro';
+import ForecastFigure from '../../components/ForecastFigure.astro';
+import RoomWiseFigure from '../../components/RoomWiseFigure.astro';
+import ProjectStudy from '../../components/ProjectStudy.astro';
+import { coursework, selectedWork } from '../../data/profile';
 
 export async function getStaticPaths() {
-  return (await getCollection('work')).map(post => ({ params: { id: post.id }, props: { post } }));
+  const work = await getCollection('work');
+  const order = [...selectedWork, ...coursework];
+  return work.map(post => {
+    const nextID = order[(order.indexOf(post.id) + 1) % order.length];
+    const next = work.find(page => page.id === nextID);
+    if (!next) throw new Error('Missing project ' + nextID);
+    return { params: { id: post.id }, props: { post, next } };
+  });
 }
-interface Props { post: CollectionEntry<'work'> }
-const { post } = Astro.props;
+interface Props { post: CollectionEntry<'work'>; next: CollectionEntry<'work'> }
+const { post, next } = Astro.props;
 const { title, summary, credit, coDeveloper, lead, visual } = post.data;
 const { Content } = await render(post);
 ---
@@ -17,8 +31,23 @@ const { Content } = await render(post);
     <h1>{title}</h1>
     <p>{credit}{coDeveloper && <> with <a href={coDeveloper.url}>{coDeveloper.name}</a> · {coDeveloper.year}</>}</p>
     <p>{lead}</p>
-    {visual && <ProjectVisual kind={visual} />}
+    {visual === 'human' ? (
+      <>
+        <StudyDesign />
+        <details class="participant-view">
+          <summary>View the participant interface</summary>
+          <ProjectVisual kind="human" />
+        </details>
+      </>
+    ) : visual === 'fieldlens' ? <FieldReplay />
+      : visual === 'roomwise' ? <RoomWiseFigure />
+      : post.id === 'synthetic-pilot-lab' ? <ForecastFigure />
+      : coursework.includes(post.id) ? <CourseFigure id={post.id} />
+      : <ProjectStudy id={post.id} />}
     <Content />
   </article>
-  <nav class="return" aria-label="Back to homepage"><a class="back" href="/#projects">← Selected work</a></nav>
+  <nav class="return" aria-label="Explore more work">
+    <a class="back" href="/#projects">← Selected work</a>
+    <a class="next-project" href={`/work/${next.id}/`}>{next.data.homeTitle ?? next.data.title}<span aria-hidden="true" class="arrow">→</span></a>
+  </nav>
 </Layout>

@@ -1,0 +1,52 @@
+---
+const people = [125, 224, 323];
+---
+<figure class="study-figure assignment">
+  <div class="study-heading">Who can talk to whom?</div>
+  <fieldset>
+    <legend class="sr-only">Adviser communication</legend>
+    <label><input type="radio" value="none" name="advice" />No advice</label>
+    <label><input type="radio" value="private" name="advice" />Private advice</label>
+    <label><input type="radio" value="negotiated" name="advice" checked />Advisers negotiate</label>
+  </fieldset>
+  <svg viewBox="0 0 360 148" fill="none" role="img" aria-label="Each adviser recommends an action to one player. Adviser and player communication can vary independently.">
+    <defs>
+      <g id="ai" stroke="#0a624e" stroke-width="1.3">
+        <path d="M-17-10 0-20 17-10V10L0 20-17 10Z" fill="#dbebe0"/>
+        <path d="M-6-4 0 6 6-4"/>
+        <circle cx="-6" cy="-4" r="2.3" fill="#0a624e"/><circle cx="6" cy="-4" r="2.3" fill="#0a624e"/><circle cy="6" r="2.3" fill="#0a624e"/>
+      </g>
+      <g id="person" stroke="#29443e" stroke-width="1.4">
+        <circle r="19" fill="#fcfbf7"/><circle cy="-5" r="5"/><path d="M-10 10Q-8 2 0 2Q8 2 10 10"/>
+      </g>
+      <path id="chat" d="M0 -3H50M45 -7L50 -3 45 1M0 4H50M5 0L0 4 5 8" stroke-width="1.3" />
+    </defs>
+    <g class="agents">
+      <text x="2" y="36">AI advisers</text>
+      {people.map(x => <g transform={`translate(${x} 31)`}><use href="#ai"/><path d="M0 25V56M-4 52L0 56 4 52" stroke="#52625c" stroke-width="1.25"/></g>)}
+      <g class="negotiate" stroke="#0a624e"><use href="#chat" x="149" y="30"/><use href="#chat" x="248" y="30"/></g>
+    </g>
+    <text class="no-advice" x="224" y="53" text-anchor="middle">Players decide without advice</text>
+    <text x="2" y="117">Players</text>
+    {people.map(x => <use href="#person" x={x} y="112"/>)}
+    <g class="player-chat" stroke="#945434"><use href="#chat" x="149" y="112"/><use href="#chat" x="248" y="112"/></g>
+  </svg>
+  <label class="chat-option"><input type="checkbox" name="chat"/> Allow players to chat</label>
+  <figcaption>In the planned study, each advice condition is tested with and without player chat. The arrows show possible communication in an illustrative group.</figcaption>
+</figure>
+<style>
+  fieldset { min-width:0; display:flex; justify-content:center; gap:8px 22px; flex-wrap:wrap; border:0; padding:0; margin:8px 0 0 }
+  label {display:inline-flex; align-items:center; gap:6px; color:var(--note); cursor:pointer; font-size:14px; padding:5px 0;}
+  input {accent-color:var(--pine); margin:0; width:14px; height:14px}
+  label:has(:checked) {color:var(--pine); font-weight:550}
+  svg {display:block; width:min(100%,490px); margin:5px auto 0;}
+  text {fill:var(--note); font:13px var(--sans)}
+  .chat-option {display:flex;width:fit-content;margin:auto;}
+  .chat-option:has(:checked){color:#814020}
+  .chat-option input{accent-color:#854320}
+  .assignment:not(:has([value=negotiated]:checked)) .negotiate,
+  .assignment:has([value=none]:checked) .agents,
+  .assignment:not(:has([value=none]:checked)) .no-advice,
+  .assignment:not(:has([name=chat]:checked)) .player-chat {visibility:hidden}
+  @media (max-width:510px){fieldset{justify-content:flex-start;gap:0 14px} label{font-size:13px}svg{margin-top:10px}}
+</style>

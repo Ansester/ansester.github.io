@@ -1,28 +1,28 @@
 ---
 title: "Human–AI Collaboration"
-summary: "Lead development of the experimental platform and design measures of how players respond to private advice and negotiated plans."
+summary: "Built the platform for multiplayer experiments and help design studies of how people respond to advice from AI agents."
 credit: "Research Assistant · Social Dynamics Lab, NYU Abu Dhabi · February 2026–present"
-lead: "Lead development of the platform for our multiplayer experiments and contribute to study design. We study whether players make different decisions when their AI advisers negotiate before giving private advice."
+lead: "Lead development of the experimental platform and contribute to study design. We study whether groups make different decisions when their AI advisers negotiate with one another before offering private advice."
 homeRole: "Research Assistant · Social Dynamics Lab"
-homeSummary: "Lead technical development and contribute to study design for experiments on how AI advice shapes group decisions. Built the platform in React and FastAPI to track the advice each player sees and the choices they make."
+homeSummary: "Lead technical development and contribute to study design for experiments on how AI advice shapes group decisions. Built the platform in React and FastAPI to link each recommendation to what the player did next."
 visual: "human"
 ---
 
-## Experimental platform
+## Measuring the effect of advice
 
-Built and deployed the participant interface and researcher console in React and TypeScript. Integrated Empirica for group formation and built a FastAPI service to manage deadlines, record decisions and calculate earnings.
+A player who follows a recommendation might have made the same choice alone. Our study design includes groups without advisers as a baseline. We also vary whether players can talk to each other. This lets us ask whether adviser negotiation adds anything when players can already coordinate directly.
 
-Implemented controls over what each adviser can see and when advisers can exchange proposals. The platform links the advice each player saw to the decision they made, so researchers can reconstruct a session and verify earnings from the players’ actions.
+Built the system that records the advice shown to each player, the action they took and the message they sent. When a player starts a message from an adviser’s draft, the platform preserves that link even if the player edits the text.
 
-## Study design
+## Keeping a group on the same clock
 
-Test game incentives in simulation and develop measures of how closely players follow individual recommendations and group plans. The experiments compare decisions made without advice, with independent advice and with advice based on a negotiated plan.
+Developed the participant interface and researcher console in React and TypeScript. Empirica forms groups, and a FastAPI service keeps the clock for each decision. A player who reconnects returns to the same seat with the original deadline. Separate analysis code recalculates earnings from recorded actions so researchers can check the exported results.
 
 ## Computer Science Capstone I
 
 *A Modular Platform for Multiplayer Human–AI Experiments*
 
-Separated game rules and adviser behavior from session management so researchers can change the experiment while reusing the participant interface and data collection system.
+Separated game rules from session management. To introduce a cost known only to a player and their adviser, we changed the payoff calculation and the information visible to each adviser. The same platform still handled negotiation, timing and data collection.
 
 Faculty mentors and capstone advisers · Professor [Benjamin Rosche](https://scholar.google.com/citations?user=GAxIreYAAAAJ), head of the Social Dynamics Lab, and Professor [Hanan Salam](https://scholar.google.com/citations?user=9lTiKjwAAAAJ), director of the Social Machines and Robotics Lab.
 

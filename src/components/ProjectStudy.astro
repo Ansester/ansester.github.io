@@ -1,0 +1,149 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+const purchases = [
+  { items: ['Cappuccino', 'Espresso', 'Croissant'], coffee: true },
+  { items: ['Tea', 'Sandwich'], coffee: false },
+  { items: ['Americano'], coffee: true },
+];
+// Finals submission manifest. The bars represent recoveries, not award points.
+const categories = [
+  ['Web security', 6, 6],
+  ['Cryptography', 4, 4],
+  ['Forensics', 4, 4],
+  ['Binary exploitation', 3, 3],
+  ['Reverse engineering', 3, 3],
+  ['Miscellaneous', 2, 3],
+] as const;
+const methods = [
+  ['Standard LoRA', 'Low-rank adapters', 'Standard initialization'],
+  ['Bio-LoRA', 'Low-rank adapters', 'Amino acid properties'],
+  ['Full fine-tuning', 'Entire model', 'Pretrained weights'],
+];
+---
+{id === 'zeek' && (
+  <figure class="study-figure">
+    <div class="study-heading">Measuring product preference by visit</div>
+    <div class="receipts">
+      {purchases.map((order,i) => (
+        <div class="receipt">
+          <div class="receipt-title">Order {i+1}</div>
+          <div class="items">{order.items.map(item=><span>{item}</span>)}</div>
+          <div class:list={['ticket-total',{included:order.coffee}]}>{order.coffee ? 'With coffee' : 'No coffee'}</div>
+        </div>
+      ))}
+    </div>
+    <div class="share"><span class="fraction">2 of 3</span> purchases include coffee</div>
+    <figcaption>Illustrative purchases. Buying two coffees in a single order counts as one visit with coffee.</figcaption>
+  </figure>
+)}
+{id === 'csaw-llm-ctf' && (
+  <figure class="study-figure">
+    <div class="study-heading">Challenge recoveries by category</div>
+    <div class="category-grid">
+      {categories.map(([name,count,total])=>
+        <div class="category">
+          <span>{name}</span>
+          <div class="squares" aria-hidden="true">
+            {Array.from({length:total}, (_,i)=><span class:list={{empty:i>=count}}></span>)}
+          </div>
+          <span class="count">{count} / {total}</span>
+        </div>
+      )}
+    </div>
+    <figcaption>Team submission record. Each block represents one challenge. Our team recovered 22 flags, including 12 with supplied reference material.</figcaption>
+  </figure>
+)}
+{id === 'protein-language-models' && (
+  <figure class="study-figure">
+    <div class="study-heading">Which model weights change?</div>
+    <div class="weight-key"><span><i></i>Frozen weights</span><span><i class="train"></i>Trainable weights</span></div>
+    <div class="methods">
+      {methods.map(([name,scope,start],i)=>
+        <div class="method">
+          <strong>{name}</strong>
+          <div class="weights" aria-hidden="true">
+            {[0,1,2,3,4].map(()=> <span><i class:list={{ train: i === 2 }}></i>{i!==2&&<i class="train"></i>}</span>)}
+          </div>
+          <div class="parameters">{scope}<span>{start}</span></div>
+        </div>
+      )}
+    </div>
+    <figcaption>Schematic of the three comparisons. Both adapter methods freeze the base model and train the same number of parameters. Block sizes are illustrative.</figcaption>
+  </figure>
+)}
+{id === 'biosynthesis-paper-database' && (
+  <figure class="study-figure retrieval">
+    <div class="study-heading">Testing for answer order bias</div>
+    <div class="pair">
+      {['Original order','Reversed order'].map((name,i)=>
+        <div class="choices">
+          <strong>{name}</strong>
+          {(i===0 ? ['A','B','C'] : ['C','B','A']).map((letter,pos)=>
+            <div class:list={['candidate',{target:letter==='A'}]}>
+              <span>{pos+1}</span><b>{letter}</b><span>{letter==='A' ? 'Reported finding' : 'Alternative'}</span>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+    <figcaption>Illustrative question. A model that always selects the first option changes its answer from A to C. Tracking the finding across positions reveals that inconsistency.</figcaption>
+  </figure>
+)}
+<style>
+  .receipts,.methods,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:19px}
+  .receipt{padding:14px 16px;background:#fffefa;border:1px solid var(--line);display:flex;flex-direction:column}
+  .receipt-title,.method strong,.choices strong{font-size:15px;font-weight:600;color:var(--ink)}
+  .items{flex:1;display:grid;align-content:start;gap:3px;font-size:14px;border-block:1px dashed #b5c5ba;padding:10px 0;margin:9px 0 10px}
+  .ticket-total{font-size:13px;color:var(--note)}
+  .ticket-total.included{color:var(--pine);font-weight:600}
+  .share{display:flex;gap:11px;align-items:baseline;justify-content:center;color:var(--text);margin-top:18px;font-size:15px}
+  .fraction{font:30px var(--book);letter-spacing:-.035em;color:var(--pine);white-space:nowrap}
+  .category-grid{margin:16px auto 5px;max-width:575px}
+  .category{display:grid;grid-template-columns:minmax(140px,1fr) 1.4fr 42px;gap:16px;align-items:center;padding:8px 0;font-size:15px}
+  .category+.category{border-top:1px solid var(--line)}
+  .count{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+  .squares{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+  .squares span{background:var(--pine);height:15px;border-radius:1px}
+  .squares span.empty{background:transparent;border:1px dashed #8c603f}
+  .weight-key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--note);margin-top:10px}
+  .weight-key span{display:flex;align-items:center;gap:6px}
+  .weight-key i{width:11px;height:11px}
+  .methods i,.weight-key i{display:block;background:#d2dcd4;border:1px solid #a8b9b0;border-radius:1px}
+  .methods i.train,.weight-key i.train{background:repeating-linear-gradient(120deg,#0a624e 0 5px,#307963 5px 7px);border-color:var(--pine)}
+  .method{border-top:1px solid var(--line);padding-top:12px}
+  .weights{display:grid;gap:5px;margin:12px 0}
+  .weights span{display:flex;gap:5px;height:13px}
+  .weights i:first-child{flex:1}
+  .weights i:nth-child(2){width:13%}
+  .parameters{font-size:14px;font-weight:500}
+  .parameters span{display:block;font-weight:400;color:var(--note);font-size:13px}
+  .pair{grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,60px)}
+  .choices strong{display:block;margin-bottom:10px}
+  .candidate{display:grid;grid-template-columns:1.2em 1.6em 1fr;align-items:center;padding:9px 10px;font-size:15px;color:var(--note);gap:4px;border-top:1px solid var(--line)}
+  .candidate span:first-child{font-variant-numeric:tabular-nums;font-size:13px}
+  .candidate b{font:22px var(--book);color:var(--ink)}
+  .target{background:#dcebe2;color:#104c3a;font-weight:550}
+  @media(max-width:620px){
+    .receipts{grid-template-columns:1fr;gap:7px}
+    .receipt{display:grid;grid-template-columns:54px 1fr 72px;gap:8px;align-items:center;padding:9px}
+    .items{padding:0;margin:0;border:0;gap:0;font-size:13px}
+    .ticket-total{text-align:right;font-size:12px}
+    .receipt-title{font-size:13px}
+    .share{align-items:center;font-size:14px}
+    .category{font-size:13px;grid-template-columns:minmax(97px,1fr) 1fr 31px;gap:7px}
+    .squares{gap:3px}
+    .squares span{height:12px}
+    .methods{grid-template-columns:1fr;gap:10px}
+    .method{display:grid;grid-template-columns:1fr 32%;align-items:center;gap:3px 12px}
+    .weights{grid-area:1/2/3;gap:3px;margin:0}
+    .weights span{height:9px;gap:3px}
+    .method strong{font-size:15px}
+    .parameters,.parameters span{font-size:13px}
+    .pair{gap:12px}
+    .choices strong{font-size:13px}
+    .candidate{grid-template-columns:12px 1fr;gap:1px 5px;font-size:12px;padding:6px}
+    .candidate span:last-child{grid-column:1/-1}
+    .candidate b{font-size:19px}
+  }
+</style>

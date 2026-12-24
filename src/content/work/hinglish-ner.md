@@ -2,8 +2,14 @@
 title: "Named-entity recognition in Hinglish"
 summary: "Compared mBERT and XLM-RoBERTa on named-entity recognition in text that mixes Hindi and English."
 credit: "Natural Language Processing · NYU New York · Fall 2025"
-lead: "Built a shared training and evaluation pipeline for identifying named entities in text that combines Hindi and English. Fine-tuned mBERT and XLM-RoBERTa on COMI-LINGUA. Aligned each model’s predictions with the original words so both models could be evaluated consistently despite differences in tokenization."
+lead: "Fine-tuned mBERT and XLM-RoBERTa on COMI-LINGUA to identify names of people, places and organizations in sentences that mix Hindi and English."
 ---
+
+## Comparing predictions word by word
+
+The two models can split the same name into different numbers of pieces. Built a shared pipeline that assigns the label to the first piece of each word and ignores the remaining pieces during training and scoring. That gives each original word the same weight in the comparison.
+
+In the example above, “New” and “Delhi” each receive a location label. A model that identifies only “Delhi” gets one of those two words right. We compared precision and recall for each label and examined which categories the models confused.
 
 Team · [Akshith Karthik](https://github.com/Ak1016-stack), [Harsh Agarwal](https://github.com/harshagarwalnyu), Lovnish Julka and [Ashmit Mukherjee](https://github.com/Ansester).
 

@@ -1,0 +1,222 @@
+---
+interface Props { id: string }
+const { id } = Astro.props;
+
+// Test MAE in thousands of USD, from the grouped evaluation linked in the caption.
+const results = 'https://github.com/Ansester/salary-prediction-ml/blob/4f2383664b8fe70effa71e66615739626d8dd730/results/holdout.json#L493-L530';
+const salaries = [
+  { model: 'XGBoost', mae: 23.801194066586703 },
+  { model: 'Linear regression', mae: 24.493393001331636 },
+  { model: 'Training mean', mae: 26.931432400238236 },
+];
+const sentence = [
+  ['Riya', 'PER'], ['ki', 'O'], ['flight', 'O'], ['New', 'LOC'],
+  ['Delhi', 'LOC'], ['se', 'O'], ['hai', 'O'],
+];
+---
+
+{id === 'camp' && (
+  <figure class="study-figure">
+    <ol class="loan">
+      <li>
+        <svg viewBox="0 0 96 64" aria-hidden="true">
+          <rect x="13" y="8" width="66" height="42" rx="3" fill="var(--paper)" />
+          <path d="M13 17h66M42 50l-2 7h12l-2-7M32 57h28M21 26h12m-12 6h8m-8 6h10" />
+          <path d="M39 41V31h6v10zm10 0V24h6v17zm10 0V28h6v13z" fill="#d6e8df" />
+          <g class="overdue">
+            <circle cx="77" cy="16" r="11" fill="#f7e2d3" />
+            <path d="M77 10v7m0 4v.4" stroke-width="2.4" />
+          </g>
+        </svg>
+        <div>Check alerts<span>Overdue count</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 96 64" aria-hidden="true">
+          <path d="M26 6h32l10 10v41H26Z" fill="var(--paper)" />
+          <path d="M58 6v10h10M35 35h23m-23 6h15m-15 6h9M48 21h9m-9 5h7" />
+          <circle cx="38" cy="19" r="4" fill="#d6e8df" />
+          <path d="M31 28q1-5 7-5t7 5Z" fill="#d6e8df" />
+          <g class="overdue">
+            <circle cx="65" cy="46" r="13" fill="#f7e2d3" />
+            <path d="M65 38v8l5 3" />
+          </g>
+        </svg>
+        <div>Find the loan<span>Borrower and due date</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 96 64" aria-hidden="true">
+          <path d="M17 19h16l5-8h18l5 8h13q4 0 4 4v25q0 4-4 4H17q-4 0-4-4V23q0-4 4-4Z" fill="var(--paper)" />
+          <path d="M13 28h65M19 19v-4h9v4M43 16h8" />
+          <circle cx="46" cy="35" r="15" fill="#d6e8df" />
+          <circle cx="46" cy="35" r="10" fill="var(--paper)" />
+          <path d="M41 34q0-4 5-5" />
+          <circle cx="75" cy="46" r="12" fill="var(--pine)" />
+          <path d="m69 46 4 4 8-9" stroke="var(--paper)" stroke-width="2.2" />
+        </svg>
+        <div>Log the return<span>Equipment condition</span></div>
+      </li>
+    </ol>
+    <figcaption>Example of how staff handle an overdue camera loan in CAMP.</figcaption>
+  </figure>
+)}
+
+{id === 'hinglish-ner' && (
+  <figure class="study-figure">
+    <dl class="sentence">
+      {sentence.map(([word, label]) => (
+        <div data-entity={label}>
+          <dt>{word}</dt>
+          <dd>{label}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="translation">“Riya’s flight leaves from New Delhi.”</div>
+    <figcaption>Illustrative example. PER marks a person, LOC a place and O a word outside a named entity.</figcaption>
+  </figure>
+)}
+
+{id === 'salary-regression' && (
+  <figure class="study-figure">
+    <div class="measure">Mean absolute error</div>
+    <dl class="errors">
+      {salaries.map(({ model, mae }) => (
+        <div>
+          <dt>{model}</dt>
+          <dd>
+            <span class="scale" aria-hidden="true">
+              <span style={{ width: `${100 * mae / 30}%` }}></span>
+            </span>
+            <span>${mae.toFixed(2)}k</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <figcaption>
+      Errors in thousands of US dollars across <a href={results}>92 held-out postings</a>. Shorter bars indicate smaller errors.
+    </figcaption>
+  </figure>
+)}
+
+<style>
+  .study-figure {
+    --rust: #95452a;
+    container-type: inline-size;
+  }
+  dt, dd, dl, ol { margin: 0; }
+
+  .loan {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    color: var(--ink);
+    font: 400 clamp(18px, 3.2cqi, 22px)/1.25 var(--book);
+    text-align: center;
+  }
+  .loan li { position: relative; }
+  .loan svg {
+    display: block;
+    margin: 0 auto 12px;
+    width: 96px;
+    height: 64px;
+    stroke: var(--pine);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+  }
+  .overdue { stroke: var(--rust); }
+  .loan span {
+    display: block;
+    margin-top: 4px;
+    color: var(--note);
+    font: 400 14px/1.4 var(--sans);
+  }
+  .loan li + li::before,
+  .loan li + li::after {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: calc(-50% + 54px);
+    width: calc(100% - 108px);
+    border-top: 1px solid var(--note);
+  }
+  .loan li + li::after {
+    top: 29px;
+    left: calc(50% - 60px);
+    width: 6px;
+    height: 6px;
+    transform: rotate(45deg);
+    border-right: 1px solid var(--note);
+  }
+  @container (max-width: 510px) {
+    .loan {
+      grid-template-columns: 1fr;
+      text-align: left;
+      gap: 14px;
+    }
+    .loan li { display: flex; gap: 16px; align-items: center; }
+    .loan svg { width: 72px; height: 48px; flex: none; margin: 0; }
+    .loan li + li::before, .loan li + li::after { display: none; }
+  }
+
+  .sentence {
+    display: grid;
+    grid-template-columns: repeat(7, max-content);
+    justify-content: space-around;
+    text-align: center;
+    padding-block: 0.45em;
+    font: 400 clamp(15px, 5.4cqi, 31px)/1.2 var(--book);
+    color: var(--note);
+  }
+  [data-entity="PER"] { color: var(--rust); }
+  [data-entity="LOC"] { color: var(--pine); }
+  .sentence dd {
+    font: 550 clamp(12px, 2.4cqi, 15px)/1.3 var(--sans);
+    letter-spacing: 0.04em;
+  }
+  .sentence dd::before {
+    content: '';
+    display: block;
+    height: 14px;
+    width: 1px;
+    background: currentColor;
+    margin: 6px auto;
+    opacity: 0.65;
+  }
+  .translation {
+    text-align: center;
+    color: var(--ink);
+    font: italic clamp(16px, 3cqi, 20px)/1.4 var(--book);
+    text-wrap: balance;
+    margin-top: 4px;
+  }
+
+  .measure { font: 400 22px/1.25 var(--book); color: var(--ink); }
+  .errors {
+    font: 400 15px/1.4 var(--sans);
+    margin-top: 18px;
+    display: grid;
+    gap: 14px;
+  }
+  .errors > div, .errors dd {
+    display: grid;
+    grid-template-columns: 9em 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+  .errors dd {
+    grid-template-columns: 1fr 4.3em;
+    font-variant-numeric: tabular-nums;
+    font-weight: 550;
+    text-align: right;
+    color: var(--ink);
+  }
+  .scale { height: 12px; background: #e3e8e0; }
+  .scale span { display: block; height: 100%; background: var(--pine); }
+  .errors > div:last-child .scale span { background: var(--rust); }
+  @container (max-width: 425px) {
+    .errors > div { grid-template-columns: 1fr; gap: 0; }
+    .scale { height: 10px; }
+  }
+</style>

@@ -13,9 +13,9 @@ export const selectedWork = [
 
 export const projectGroups = [
   { title: 'Multi-agent systems', ids: ['human-ai-collaboration', 'csaw-llm-ctf'] },
+  { title: 'Model evaluation', ids: ['synthetic-pilot-lab', 'biosynthesis-paper-database', 'protein-language-models'] },
   { title: 'Industry experience', ids: ['zeek'] },
   { title: 'AI applications', ids: ['fieldlens', 'roomwise'] },
-  { title: 'Research pipelines', ids: ['biosynthesis-paper-database', 'protein-language-models', 'synthetic-pilot-lab'] },
 ];
 
 export const coursework = ['camp', 'hinglish-ner', 'salary-regression'];

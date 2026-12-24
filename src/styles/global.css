@@ -405,17 +405,12 @@ footer nav {
   margin: 26px 0 28px;
 }
 .story figure .screen {
-  max-height: 360px;
   display: block;
 }
 .story figure .screen img {
   height: auto;
 }
-.story figure.room .screen {
-  width: 225px;
-  max-height: none;
-}
-.story p:last-child:has(a) {
+.story > p:last-child:has(a) {
   border-top: 1px solid var(--line);
   padding-top: 15px;
   margin: 26px 0 0;
@@ -424,7 +419,11 @@ footer nav {
 }
 .return {
   max-width: 748px;
-  margin: 20px auto 0;
+  margin: 28px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
 }
 .listing {
   padding: 17px 0;
@@ -607,9 +606,6 @@ dialog button {
   .more {
     margin-top: 21px;
   }
-  .story figure.room .screen {
-    margin: auto;
-  }
   .story figure .screen {
     max-height: none;
   }
@@ -734,4 +730,110 @@ html {
   display: block;
   width: max-content;
   margin: 6px 8px 6px auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+  padding: 0;
+  margin: -1px;
+}
+.story .study-figure {
+  margin: 30px 0;
+  padding: 22px;
+  background: #f5f6f0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--text);
+  font: 15px/1.45 var(--sans);
+}
+.study-figure > figcaption {
+  padding-top: 14px;
+  margin-top: 18px;
+  border-top: 1px solid #cfd8ce;
+  font-size: 14px;
+  line-height: 1.52;
+  color: var(--note);
+  text-wrap: pretty;
+}
+.study-heading {
+  font: normal 24px/1.18 var(--book);
+  letter-spacing: -0.023em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.participant-view {
+  margin-top: -12px;
+  font-size: 15px;
+}
+.participant-view summary {
+  color: var(--pine);
+  cursor: pointer;
+  width: fit-content;
+}
+.participant-view summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.participant-view .interface {
+  margin-top: 14px;
+}
+.story .interface .screen {
+  text-decoration: none;
+  background: var(--paper);
+}
+.story .interface .screen b {
+  display: block;
+  position: static;
+  width: fit-content;
+  margin: 5px 9px 5px auto;
+  background: transparent;
+  color: var(--pine);
+  padding: 3px;
+  font-size: 13px;
+}
+.story .interface .screen:hover b {
+  text-decoration: underline;
+}
+.story .interface .screen img {
+  max-height: 395px;
+  object-fit: cover;
+  object-position: top;
+}
+.story .interface dialog[open] {
+  width: min(1170px, 96vw);
+}
+.return .next-project {
+  font-size: 15px;
+  text-align: right;
+  text-wrap: balance;
+}
+.return .back {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .study-heading {
+    font-size: 21px;
+  }
+  .story .study-figure {
+    padding: 14px;
+    margin: 22px 0 26px;
+  }
+  .study-figure > figcaption {
+    font-size: 13px;
+    margin-top: 14px;
+    padding-top: 11px;
+  }
+  .return {
+    align-items: start;
+    gap: 12px;
+  }
+  .return .back,
+  .return .next-project {
+    font-size: 14px;
+  }
 }

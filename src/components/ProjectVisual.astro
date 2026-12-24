@@ -2,7 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import humanGame from '../../assets/human-game-preview.png';
 import fieldlens from '../../assets/fieldlens-review.png';
-import roomwise from '../../assets/roomwise-sample.png';
+import stale from '../../assets/fieldlens-stale.png';
 
 const screenshots = {
   human: {
@@ -17,11 +17,11 @@ const screenshots = {
     alt: 'FieldLens synthetic replay showing a question, model-selected answer, application warnings, and the exact supporting GPS record.',
     caption: 'FieldLens incident review with simulated GPS records',
   },
-  roomwise: {
-    source: roomwise,
-    width: 430,
-    alt: 'RoomWise iPhone screen showing shopping page 2 of 3, a sample compact desk chair listing, and the same chair’s dimensions in the persistent room preview above.',
-    caption: 'RoomWise shopping and room preview in the iPhone Simulator',
+  stale: {
+    source: stale,
+    width: 1440,
+    alt: 'The selected GPS reading is 90 seconds old. The application flags the location as historical and links to the original record.',
+    caption: 'FieldLens review with a stale GPS fix',
   },
 };
 
@@ -33,11 +33,11 @@ interface Props {
 const { kind, preview = false } = Astro.props;
 const { source, width, alt, caption } = screenshots[kind];
 const full = await getImage({ src: source, width: source.width, format: 'webp' });
-const label = kind === 'roomwise' ? 'View preview' : 'View interface';
+const label = 'View interface';
 ---
-<figure class:list={['interface', { room: kind === 'roomwise', participant: kind === 'human', thumbnail: preview }]}>
+<figure class:list={['interface', { participant: kind === 'human', thumbnail: preview }]}>
   <a class:list={['screen', { preview }]} href={full.src} aria-label={label + ' — ' + caption}>
-    <Image src={source} alt={alt} width={preview ? 640 : width} format="webp" loading="lazy" />
+    <Image src={source} alt={alt} width={preview ? 640 : width} format="webp" loading={preview ? "lazy" : "eager"} />
     <b>{label} <span aria-hidden="true">⤢</span></b>
   </a>
   <dialog aria-label={caption}>

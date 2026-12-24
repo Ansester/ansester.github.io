@@ -1,0 +1,32 @@
+---
+import ProjectVisual from './ProjectVisual.astro';
+---
+<figure class="study-figure replay">
+  <div class="study-heading">Can this GPS fix establish the vehicle’s position?</div>
+  <fieldset>
+    <legend class="sr-only">Compare records from the simulated incident</legend>
+    <label><input type="radio" name="gps" value="recent" checked />Recent reading</label>
+    <label><input type="radio" name="gps" value="stale" />Stale reading</label>
+  </fieldset>
+  <div class="recent">
+    <ProjectVisual kind="fieldlens" />
+    <div class="answer"><strong>1 second old</strong> · Within the 30-second limit at replay time.</div>
+  </div>
+  <div class="stale">
+    <ProjectVisual kind="stale" />
+    <div class="answer"><strong>90 seconds old</strong> · FieldLens marks the position as historical.</div>
+  </div>
+  <figcaption>Two views of a simulated braking incident. The coordinates are identical. The timestamp determines whether the fix is recent enough to use.</figcaption>
+</figure>
+<style>
+  fieldset {display:flex;flex-wrap:wrap;gap:3px 22px;border:0;padding:0;margin:10px 0 15px; min-width:0}
+  label {display:flex;align-items:center;gap:6px;padding:5px 0;color:var(--note);font-size:14px;cursor:pointer}
+  input {margin:0;accent-color:var(--pine)}
+  label:has(:checked){color:var(--pine);font-weight:550}
+  .answer{font-size:15px;line-height:1.45;margin-top:13px}
+  strong{font-weight:600;color:var(--pine)}
+  .stale strong{color:#90491e}
+  .replay:has([value=stale]:checked) .recent, .replay:not(:has([value=stale]:checked)) .stale {display:none}
+  .replay :global(figure.interface){margin:0}
+  @media(max-width:430px){fieldset{gap:0 12px}label{font-size:13px}}
+</style>

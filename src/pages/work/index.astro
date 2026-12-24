@@ -18,7 +18,7 @@ function getProject(id: string) {
         <h2>{group.title}</h2>
         {group.ids.map(getProject).map(({ id, data }) => (
           <article class="listing">
-            <h3><a href={`/work/${id}/`}>{id === 'zeek' ? data.homeTitle : data.title}<span aria-hidden="true" class="arrow">→</span></a></h3>
+            <h3><a href={`/work/${id}/`}>{data.title}<span aria-hidden="true" class="arrow">→</span></a></h3>
             <p>{data.summary}</p>
           </article>
         ))}

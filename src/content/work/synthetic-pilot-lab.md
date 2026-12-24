@@ -2,7 +2,7 @@
 title: "Forecasting the effect of punishment on group earnings"
 summary: "Compared language models with human forecasters and statistical baselines on the same public-goods experiments."
 credit: "Independent study · NYU Abu Dhabi · November 2026"
-lead: "Built a Python pipeline to evaluate how well language models predict changes in group earnings when players can penalize one another in public-goods games."
+lead: "Tested whether language models can predict how punishment affects group earnings. In a public-goods game, the threat of a penalty can encourage larger contributions, but imposing it costs the group money."
 homeRole: "Independent study"
 homeSummary: "Evaluated how well language models predict earnings in public-goods games. The study’s regression models produced lower forecast errors than the language models or human forecasters."
 note: "/research/group-earnings-forecast-note.pdf?v=6d2e8021234a"
@@ -10,11 +10,17 @@ note: "/research/group-earnings-forecast-note.pdf?v=6d2e8021234a"
 
 ## Scoring the forecasts
 
-Asked each model to predict group earnings with punishment, given the rules and observed earnings without punishment. Used the same game designs as the human forecasting study.
+Used the same 20 game designs that Alsobay and colleagues gave human forecasters. Fixed the prompt and scoring rules before collecting predictions. Each of four language models saw the rules and average earnings without punishment, then predicted earnings with punishment.
 
-Averaged each model’s predictions within each design and calculated root mean squared error, weighting each design equally. Recalculated the human scores from the archived forecasts and compared them with the models and the study’s regression baselines.
+Built a Python pipeline to average each model’s forecasts within each design and recalculate the two crowd scores from archived predictions. Each design counted equally. Earnings were measured as a percentage of what the group would earn if everyone always contributed in full.
 
-The original study’s elastic net regression had the lowest error overall. Claude Haiku 4.5 was the most accurate language model. A paired bootstrap comparison across game designs showed no clear advantage for Haiku over the expert crowd.
+## What the forecasts missed
+
+Haiku and the expert crowd both expected a small gain. Across the 20 designs, groups earned 2.2 percentage points less on average with punishment.
+
+Haiku had the lowest error among the language models. A paired bootstrap across designs gave a 95% interval of −0.89 to +0.17 points for the difference in RMSE (Haiku minus experts). The interval includes zero, so neither had a clear advantage.
+
+The comparison is retrospective. Human outcomes were public before Sonnet 5.5’s training cutoff, and GPT-5 contributed fewer forecasts per design.
 
 Source study by [Mohammed Alsobay](https://scholar.google.com/citations?user=DxlsyhcAAAAJ), [David G. Rand](https://scholar.google.com/citations?user=C0ANojIAAAAJ), [Duncan J. Watts](https://scholar.google.com/citations?user=LhOAiXMAAAAJ) and [Abdullah Almaatouq](https://scholar.google.com/citations?user=nrEeeY4AAAAJ).
 
