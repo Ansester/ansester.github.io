@@ -149,6 +149,12 @@ img {
   color: var(--note);
   margin-top: 4px;
 }
+#projects section + section {
+  margin-top: 36px;
+}
+#projects section:not(:last-of-type) .project:last-child {
+  border-bottom: 0;
+}
 .heading {
   display: flex;
   align-items: center;

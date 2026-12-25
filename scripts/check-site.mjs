@@ -81,6 +81,16 @@ for (const href of ['/work/fieldlens/', '/work/zeek/', '/work/synthetic-pilot-la
   assert(home.querySelector(`main a[href="${href}"]`), `Homepage needs a direct link to ${href}`);
 }
 const project = (slug) => documents.get(join(root, 'work', slug, 'index.html')).querySelector('main');
+const workLinks = doc => Array.from(doc.querySelectorAll('article h3 a'), a => a.getAttribute('href'));
+const featured = workLinks(home);
+assert.deepEqual(featured.slice(0, 3), [
+  '/work/human-ai-collaboration/', '/work/biosynthesis-paper-database/', '/work/protein-language-models/'
+], 'The lab projects should appear first and together');
+assert.deepEqual(workLinks(documents.get(join(root, 'work', 'index.html'))), featured, 'Project order differs from homepage');
+for (const [i, href] of featured.slice(0, -1).entries()) {
+  const page = documents.get(join(root, href, 'index.html'));
+  assert.equal(page.querySelector('.next-project').getAttribute('href'), featured[i + 1], 'Next project out of order on ' + href);
+}
 for (const [path, doc] of documents) {
   const article = doc.querySelector('article.story');
   if (!article) continue;

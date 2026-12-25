@@ -4,14 +4,14 @@ import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import HomeProject from '../components/HomeProject.astro';
 import portrait from '../../assets/ashmit-portrait.png';
-import { selectedWork } from '../data/profile';
+import { projectGroups } from '../data/profile';
 
 const work = await getCollection('work');
-const projects = selectedWork.map(id => {
+function getProject(id: string) {
   const post = work.find(entry => entry.id === id);
   if (!post) throw new Error('Missing project ' + id);
   return post;
-});
+}
 ---
 <Layout title="Ashmit Mukherjee · AI systems and research software">
   <header class="bio" id="about">
@@ -27,12 +27,16 @@ const projects = selectedWork.map(id => {
     </nav>
   </header>
 
-  <section id="projects" aria-labelledby="research">
-    <div class="heading">
-      <h2 id="research">Selected work</h2>
-      <a href="/work/">All projects <span aria-hidden="true" class="arrow">→</span></a>
-    </div>
-    {projects.map(post => <HomeProject post={post} />)}
+  <div id="projects">
+    {projectGroups.map(({ anchor, title, ids }, index) => (
+      <section aria-labelledby={anchor}>
+        <div class="heading">
+          <h2 id={anchor}>{title}</h2>
+          {index === 0 && <a href="/work/">All projects <span aria-hidden="true" class="arrow">→</span></a>}
+        </div>
+        {ids.map(getProject).map(post => <HomeProject post={post} />)}
+      </section>
+    ))}
     <a class="more" href="/work/">All projects and experience <span aria-hidden="true" class="arrow">→</span></a>
-  </section>
+  </div>
 </Layout>
